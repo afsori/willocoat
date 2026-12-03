@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Willocoat — Produsen Cat Tembok Rumahan | Harga Sesuai Desain</title>
+  <meta name="description" content="UKM Willocoat Beringin — Produsen & peracik cat tembok rumahan sejak 2013 di Kemiling, Bandar Lampung. Harga sesuai desain mulai Rp23.000/kg, jasa upgrade cat, dan maklon kapasitas 1 ton." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (dengan fallback sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       VARIABEL WARNA & RESET DASAR (MOBILE-FIRST)
+       ========================================================================== */
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122643;
+      --steel: #2B5C8F;
+      --amber: #C88A1E;
+      --amber-light: #FEF6E7;
+      --teal: #0F766E;
+      --teal-light: #E6F4F1;
+      --wa-green: #25D366;
+      --wa-green-dark: #1EBE5D;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F4F7FB;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(27, 54, 93, 0.06);
+      --shadow-md: 0 10px 28px rgba(27, 54, 93, 0.10);
+      --transition: all 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-soft {
+      background-color: var(--bg-soft);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+      background: rgba(43, 92, 143, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       TOMBOL (CTA)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      text-align: center;
+      min-height: 46px;
+    }
+
+    .btn-wa {
+      background-color: var(--wa-green);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #FFFFFF;
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--steel);
+      transform: translateY(-2px);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .btn-teal:hover {
+      background-color: #0b5d56;
+      transform: translateY(-2px);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       1. NAVBAR STICKY & HAMBURGER MENU
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--steel);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      color: var(--navy);
+      background: var(--bg-soft);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px 20px;
+      gap: 6px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 12px 10px;
+      font-weight: 600;
+      color: var(--navy);
+      border-radius: 8px;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--bg-soft);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--steel) 100%);
+      color: #FFFFFF;
+      padding: 64px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 138, 30, 0.22) 0%, rgba(200, 138, 30, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FDE68A;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-badges {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .hero-badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(200, 138, 30, 0.22);
+      color: #FCD34D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       2. KATALOG 3 KELAS HARGA
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .price-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--amber);
+      box-shadow: 0 12px 30px rgba(200, 138, 30, 0.14);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .price-tier {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .price-range {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--steel);
+      margin-bottom: 14px;
+    }
+
+    .price-card.featured .price-range {
+      color: var(--amber);
+    }
+
+    .price-range span {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .price-points {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .price-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .price-points li::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .ops-note {
+      background: var(--amber-light);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .ops-note strong {
+      color: var(--navy);
+    }
+
+    /* ==========================================================================
+       3. KALKULATOR INTERAKTIF ESTIMASI CAT & ANGGARAN
+       ========================================================================== */
+    .calc-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      transition: var(--transition);
+    }
+
+    .mode-btn.active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: var(--bg-white);
+      transition: var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--steel);
+      box-shadow: 0 0 0 3px rgba(43, 92, 143, 0.14);
+    }
+
+    .input-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Palet Warna Interaktif */
+    .color-palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .color-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    .color-chip.active {
+      border-color: var(--navy);
+      background: var(--bg-soft);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.15);
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    /* Panel Hasil Kalkulator */
+    .calc-result {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--steel) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .calc-result h3 {
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .result-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .result-color-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 2px solid #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.92rem;
+    }
+
+    .result-big {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FDE68A;
+    }
+
+    /* ==========================================================================
+       4. LAYANAN UNGGULAN (UPGRADE CAT & MAKLON)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .service-card.teal-accent {
+      border-top: 5px solid var(--teal);
+    }
+
+    .service-card.navy-accent {
+      border-top: 5px solid var(--navy);
+    }
+
+    .service-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .badge-teal {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .badge-navy {
+      background: rgba(27, 54, 93, 0.1);
+      color: var(--navy);
+    }
+
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       5. GALERI BEFORE & AFTER INTERAKTIF, ALUR PEMESANAN, & FAQ
+       ========================================================================== */
+    .ba-wrapper {
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+
+    .ba-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      border: 2px solid var(--border);
+    }
+
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Ilustrasi Dinding AFTER (Rapi Cerah Merata - Willocoat) */
+    .ba-after {
+      background: linear-gradient(180deg, #E8F1F8 0%, #D9E8F5 100%);
+    }
+
+    /* Ilustrasi Dinding BEFORE (Kusam, Belang, Mengapur) */
+    .ba-before {
+      width: 50%;
+      overflow: hidden;
+      z-index: 2;
+      border-right: 3px solid #FFFFFF;
+    }
+
+    .ba-before-inner {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #C5BEB2;
+      background-image:
+        radial-gradient(circle at 22% 30%, rgba(120, 108, 92, 0.45) 0%, transparent 32%),
+        radial-gradient(circle at 70% 65%, rgba(105, 95, 80, 0.5) 0%, transparent 38%),
+        radial-gradient(circle at 48% 20%, rgba(235, 230, 220, 0.55) 0%, transparent 25%),
+        repeating-linear-gradient(125deg, rgba(90, 82, 70, 0.08) 0px, rgba(90, 82, 70, 0.08) 12px, transparent 12px, transparent 28px);
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .ba-label-before {
+      left: 14px;
+      background: rgba(30, 41, 59, 0.8);
+      color: #FFFFFF;
+    }
+
+    .ba-label-after {
+      right: 14px;
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ba-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .disclaimer-box {
+      max-width: 780px;
+      margin: 18px auto 0;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--steel);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Alur Pemesanan 4 Langkah */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+
+    .faq-icon {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--steel);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--amber);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 20px 18px;
+    }
+
+    /* ==========================================================================
+       FOOTER & FLOATING WHATSAPP
+       ========================================================================== */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 52px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-title {
+      color: #FDE68A;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--steel);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 22px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa-green);
+      color: #FFFFFF;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+      animation: pulseWA 2.4s infinite;
+    }
+
+    .floating-wa:hover {
+      background: var(--wa-green-dark);
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulseWA {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-toggle, .mobile-menu {
+        display: none !important;
+      }
+      .hero-badges {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .calc-card {
+        grid-template-columns: 1.2fr 0.9fr;
+        padding: 36px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .step-card {
+        flex-direction: column;
+      }
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. NAVBAR STICKY
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">WILLOCOAT</span>
+        <span class="brand-sub">Produsen Cat Sejak 2013</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#katalog">Katalog</a>
+        <a href="#simulasi">Simulasi</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#katalog">Katalog 3 Kelas Harga</a>
+      <a href="#simulasi">Simulasi Estimasi Cat</a>
+      <a href="#layanan">Layanan Upgrade & Maklon</a>
+      <a href="#galeri">Galeri Before & After</a>
+      <a href="#faq">Pertanyaan Umum (FAQ)</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span>★</span> UKM Willocoat Beringin • Kemiling, Bandar Lampung
+        </div>
+        <h1>Cat Tembok Racikan Langsung Produsen — Harga Sesuai Desain</h1>
+        <p class="hero-sub">
+          Sistem <strong>Pesan → Racik → Kirim → Bayar Setelah Diterima</strong>. Tanpa biaya kemasan &amp; merek mahal, kualitas fleksibel mulai Rp23.000/kg untuk rumah tangga, tukang, hingga kemitraan maklon kapasitas 1 ton.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#" class="btn btn-wa js-wa-link" data-wa-msg="Halo Willocoat, saya ingin konsultasi mengenai racikan cat tembok sesuai kebutuhan saya.">
+            <span>💬</span> Konsultasi via WhatsApp
+          </a>
+          <a href="#katalog" class="btn btn-outline-light">
+            Lihat 3 Kelas Harga ↓
+          </a>
+        </div>
+
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <span class="hero-badge-icon">✓</span>
+            <span>Beroperasi Sejak 2013</span>
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-icon">✓</span>
+            <span>Bayar Saat Barang Sampai</span>
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-icon">✓</span>
+            <span>Kapasitas Hingga 1 Ton</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. KATALOG 3 KELAS HARGA (CUSTOM FORMULATION)
+       ======================================================================== -->
+  <section id="katalog" class="section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Katalog Custom Formulation</span>
+        <h2>3 Kelas Harga Sesuai Kebutuhan Anda</h2>
+        <p>Formula dan daya tutup diracik langsung oleh produsen sesuai anggaran Anda — dari Rp23.000 hingga Rp100.000 per kilogram.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Kartu 1: Ekonomis -->
+        <article class="price-card">
+          <h3 class="price-tier">Kelas Ekonomis</h3>
+          <div class="price-range">Rp23.000 – Rp35.000 <span>/ kg</span></div>
+          <p class="price-desc">Solusi hemat anggaran untuk pengecatan cepat, kos-kosan, ruang penyimpanan, atau perbaikan ringan.</p>
+          <ul class="price-points">
+            <li>Harga sangat terjangkau langsung dari peracik</li>
+            <li>Cocok untuk renovasi cepat &amp; hemat biaya</li>
+            <li>Bisa pilih warna sesuai permintaan</li>
+          </ul>
+          <a href="#" class="btn btn-wa btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya tertarik memesan cat tembok *Kelas Ekonomis (Rp23.000–Rp35.000/kg)*. Bisa bantu info warna dan jadwal raciknya?">
+            Pesan Kelas Ekonomis via WA
+          </a>
+        </article>
+
+        <!-- Kartu 2: Standar (Favorit) -->
+        <article class="price-card featured">
+          <span class="badge-popular">Paling Diminati</span>
+          <h3 class="price-tier">Kelas Standar (Favorit)</h3>
+          <div class="price-range">Rp40.000 – Rp65.000 <span>/ kg</span></div>
+          <p class="price-desc">Keseimbangan optimal antara harga dan daya tutup untuk dinding interior rumah tinggal.</p>
+          <ul class="price-points">
+            <li>Daya tutup kuat &amp; mudah diaplikasikan</li>
+            <li>Pilihan favorit pemilik rumah &amp; tukang lokal</li>
+            <li>Racikan segar (made-to-order) sesuai desain</li>
+          </ul>
+          <a href="#" class="btn btn-wa btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya tertarik memesan cat tembok *Kelas Standar / Favorit (Rp40.000–Rp65.000/kg)*. Bisa konsultasi kebutuhan dinding saya?">
+            Pesan Kelas Standar via WA
+          </a>
+        </article>
+
+        <!-- Kartu 3: Premium -->
+        <article class="price-card">
+          <h3 class="price-tier">Kelas Premium / Khusus</h3>
+          <div class="price-range">Rp70.000 – Rp100.000 <span>/ kg</span></div>
+          <p class="price-desc">Daya tutup maksimal, hasil halus, dan formula ketahanan tinggi sesuai permintaan desain khusus.</p>
+          <ul class="price-points">
+            <li>Formula kualitas tinggi &amp; hasil akhir halus</li>
+            <li>Ketahanan warna lebih awet untuk dinding utama</li>
+            <li>Bebas konsultasi spesifikasi khusus</li>
+          </ul>
+          <a href="#" class="btn btn-wa btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya tertarik memesan cat tembok *Kelas Premium / Khusus (Rp70.000–Rp100.000/kg)*. Mohon info detail formulanya.">
+            Pesan Kelas Premium via WA
+          </a>
+        </article>
+      </div>
+
+      <div class="ops-note">
+        <strong>Catatan Operasional Kemasan &amp; Produksi:</strong> Seluruh cat Willocoat dikemas menggunakan <strong>plastik tahan kimia per kilogram</strong> (polosan tanpa biaya merek mahal). Pembelian eceran mulai <strong>1 kg</strong> tetap dilayani mengikuti jadwal racikan pesanan lain (<em>batching</em>), sedangkan pesanan reguler maupun volume besar langsung diracik segar khusus untuk Anda (<em>made-to-order</em>).
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. KALKULATOR INTERAKTIF ESTIMASI CAT & ANGGARAN
+       ======================================================================== -->
+  <section id="simulasi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simulasi Cepat</span>
+        <h2>Kalkulator Estimasi Cat &amp; Anggaran</h2>
+        <p>Hitung perkiraan kebutuhan kilogram cat, pilih kelas harga serta referensi warna, lalu kirim langsung ke WhatsApp kami.</p>
+      </div>
+
+      <div class="calc-card">
+        <!-- Input Kalkulator -->
+        <div>
+          <div class="form-group">
+            <label class="form-label">1. Pilih Cara Hitung</label>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="modeKg" data-mode="kg">Jumlah Kilogram (kg)</button>
+              <button type="button" class="mode-btn" id="modeArea" data-mode="area">Luas Dinding (m²)</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="inputLabel" for="calcInput">2. Masukkan Jumlah Cat (kg)</label>
+            <input type="number" id="calcInput" class="form-input" value="5" min="1" max="1000" />
+            <p class="input-hint" id="inputHint">Minimal 1 kg (mengikuti jadwal batching) hingga 1.000 kg (1 ton).</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="calcTier">3. Pilih Kelas Harga</label>
+            <select id="calcTier" class="form-select">
+              <option value="ekonomis">Kelas Ekonomis (Rp23.000 – Rp35.000 / kg)</option>
+              <option value="standar" selected>Kelas Standar / Favorit (Rp40.000 – Rp65.000 / kg)</option>
+              <option value="premium">Kelas Premium / Khusus (Rp70.000 – Rp100.000 / kg)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label">4. Pilih Referensi Warna</label>
+            <div class="color-palette" id="colorPalette">
+              <button type="button" class="color-chip active" data-color="Putih Bersih" data-hex="#F8FAFC">
+                <span class="swatch" style="background:#F8FAFC;"></span>Putih Bersih
+              </button>
+              <button type="button" class="color-chip" data-color="Krem Hangat" data-hex="#F3E5AB">
+                <span class="swatch" style="background:#F3E5AB;"></span>Krem Hangat
+              </button>
+              <button type="button" class="color-chip" data-color="Abu Modern" data-hex="#CBD5E1">
+                <span class="swatch" style="background:#CBD5E1;"></span>Abu Modern
+              </button>
+              <button type="button" class="color-chip" data-color="Hijau Sage" data-hex="#B7C9B5">
+                <span class="swatch" style="background:#B7C9B5;"></span>Hijau Sage
+              </button>
+              <button type="button" class="color-chip" data-color="Biru Langit" data-hex="#BAE6FD">
+                <span class="swatch" style="background:#BAE6FD;"></span>Biru Langit
+              </button>
+              <button type="button" class="color-chip" data-color="Terakota" data-hex="#D97757">
+                <span class="swatch" style="background:#D97757;"></span>Terakota
+              </button>
+              <button type="button" class="color-chip" data-color="Warna Custom (Konsultasi)" data-hex="linear-gradient(135deg,#1B365D,#C88A1E,#0F766E)">
+                <span class="swatch" style="background:linear-gradient(135deg,#1B365D,#C88A1E,#0F766E);"></span>Warna Custom
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Kalkulator -->
+        <div class="calc-result">
+          <div>
+            <h3>Ringkasan Estimasi Anda</h3>
+            <p style="font-size:0.84rem;color:rgba(255,255,255,0.78);margin-bottom:16px;">Harga final dikonfirmasi via WhatsApp sesuai formula racikan.</p>
+
+            <div class="result-preview-box">
+              <div class="result-color-box" id="resColorBox" style="background:#F8FAFC;"></div>
+              <div>
+                <div style="font-size:0.78rem;opacity:0.8;">Warna Pilihan</div>
+                <strong id="resColorName">Putih Bersih</strong>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div class="result-row">
+                <span>Kelas Cat</span>
+                <strong id="resTierName">Kelas Standar (Favorit)</strong>
+              </div>
+              <div class="result-row">
+                <span>Estimasi Kebutuhan</span>
+                <strong id="resKg">5 kg</strong>
+              </div>
+              <div class="result-row" style="border-bottom:none;">
+                <span>Estimasi Biaya</span>
+                <span class="result-big" id="resPrice">Rp200.000 – Rp325.000</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" id="btnSendEstimate" class="btn btn-wa btn-full">
+            💬 Kirim Estimasi Ini ke WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. LAYANAN UNGGULAN (UPGRADE CAT & MAKLON)
+       ======================================================================== -->
+  <section id="layanan" class="section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Layanan Spesialis Produsen</span>
+        <h2>Lebih dari Sekadar Jual Cat Tembok</h2>
+        <p>Sebagai peracik langsung, Willocoat membuka layanan khusus yang tidak tersedia di tempat lain.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Layanan 1: Upgrade Cat -->
+        <div class="service-card teal-accent">
+          <div>
+            <span class="service-badge badge-teal">Layanan Unik • Hemat Biaya</span>
+            <h3>Jasa Upgrade &amp; Modifikasi Cat Bawaan</h3>
+            <p>
+              Jangan buang cat encer atau daya tutup lemah! Kami bisa memodifikasi dan meningkatkan kualitas cat bawaan Anda agar lebih pekat, daya tutup lebih baik, atau disesuaikan warnanya.
+            </p>
+          </div>
+          <a href="#" class="btn btn-teal btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya ingin konsultasi *Jasa Upgrade & Modifikasi Cat* bawaan saya. Bagaimana cara dan estimasi biayanya?">
+            💬 Konsultasi Upgrade Cat
+          </a>
+        </div>
+
+        <!-- Layanan 2: Maklon / White-Label -->
+        <div class="service-card navy-accent">
+          <div>
+            <span class="service-badge badge-navy">Kemitraan B2B • Kapasitas 1 Ton</span>
+            <h3>Kemitraan Maklon / White-Label (B2B)</h3>
+            <p>
+              Ingin punya merek cat sendiri untuk usaha Anda atau pasokan proyek kontraktor? Produksi langsung dari tangan pertama, formula sesuai permintaan, kapasitas siap hingga 1 ton/bulan.
+            </p>
+          </div>
+          <a href="#" class="btn btn-navy btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya tertarik membahas *Kemitraan Maklon / White-Label* cat tembok. Bisa info skema kerja sama dan kapasitas produksinya?">
+            💬 Tanya Kemitraan Maklon
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. GALERI BEFORE & AFTER + ALUR PEMESANAN
+       ======================================================================== -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Bukti Kualitas Daya Tutup</span>
+        <h2>Simulasi Perbandingan Before &amp; After</h2>
+        <p>Geser garis di tengah menggunakan jari atau mouse untuk melihat perbedaan dinding kusam/belang dengan hasil cat racikan Willocoat.</p>
+      </div>
+
+      <div class="ba-wrapper">
+        <div class="ba-container" id="baContainer" aria-label="Slider Perbandingan Before dan After">
+          <!-- Lapisan AFTER (Rapi Cerah) -->
+          <div class="ba-layer ba-after"></div>
+
+          <!-- Lapisan BEFORE (Kusam / Belang) -->
+          <div class="ba-layer ba-before" id="baBefore">
+            <div class="ba-before-inner" id="baBeforeInner"></div>
+          </div>
+
+          <span class="ba-label ba-label-before">BEFORE • Dinding Kusam &amp; Belang</span>
+          <span class="ba-label ba-label-after">AFTER • Racikan Willocoat</span>
+          <div class="ba-handle" id="baHandle">⇄</div>
+        </div>
+        <p class="ba-caption">Geser ke kiri atau kanan untuk membandingkan hasil lapisan cat.</p>
+
+        <div class="disclaimer-box">
+          <strong>Disclaimer Pencahayaan:</strong> Tampilan warna pada layar HP/komputer dapat sedikit berbeda dengan hasil cat asli di dinding karena perbedaan pencahayaan dan kalibrasi layar. Video demo warna asli di bawah cahaya matahari tersedia saat konsultasi WhatsApp.
+        </div>
+      </div>
+
+      <!-- Alur Pemesanan 4 Langkah -->
+      <div class="section-header" style="margin-top:64px;margin-bottom:24px;">
+        <span class="section-tag">Praktis &amp; Aman</span>
+        <h2>Alur Pemesanan 4 Langkah</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Pesan &amp; Konsultasi WA</h4>
+            <p>Pilih kelas harga, warna, atau jasa upgrade cat langsung lewat WhatsApp.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Racik Segar Sesuai Desain</h4>
+            <p>Cat diracik segar sesuai anggaran &amp; spesifikasi Anda (<em>made-to-order</em>).</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Antar Lokal Bandar Lampung</h4>
+            <p>Pesanan dikirim langsung dari lokasi produksi Kemiling ke alamat Anda.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Terima &amp; Bayar di Tempat</h4>
+            <p>Cek pesanan Anda saat diterima, baru lakukan pembayaran dengan tenang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FAQ ACCORDION INTERAKTIF
+       ======================================================================== -->
+  <section id="faq" class="section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pertanyaan Umum</span>
+        <h2>Yang Sering Ditanyakan Pelanggan</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>1. Kenapa kemasan memakai plastik tahan kimia polosan?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Kami memangkas biaya ember/kaleng cetak dan biaya iklan merek pabrikan agar seluruh anggaran Anda fokus pada kualitas isi cat. Plastik tahan kimia menjaga cat tetap aman, praktis ditimbang per kilogram, dan membuat harga jauh lebih hemat.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>2. Apakah bisa beli eceran 1 kg?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Bisa. Pembelian eceran mulai 1 kg tetap kami layani menggunakan sistem <strong>batching</strong>—artinya pengerjaannya digabung dengan jadwal racikan pesanan lain agar biaya produksi tetap hemat. Untuk pesanan lebih besar, cat langsung diracik khusus (<em>made-to-order</em>).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>3. Bagaimana cara kerja jasa upgrade cat bawaan pelanggan?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Jika Anda memiliki cat yang terlalu encer, daya tutupnya kurang bagus, atau warnanya belum sesuai, cukup konsultasikan via WhatsApp dan kirim/antarkan sampel atau stok catnya. Kami akan memodifikasi formulanya agar lebih pekat dan layak pakai kembali.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>4. Apakah benar bayar setelah barang diterima?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Benar. Untuk wilayah jangkauan antar lokal Bandar Lampung &amp; sekitarnya, kami menerapkan skema <strong>Pesan → Racik → Kirim → Bayar Setelah Diterima</strong> agar pembeli baru merasa aman dan percaya terhadap kualitas racikan kami.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>5. Bagaimana syarat kerja sama maklon / white-label?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Anda cukup menentukan target kelas kualitas, pilihan warna, serta volume kebutuhan. Willocoat siap memproduksi hingga kapasitas <strong>1 ton/bulan</strong> langsung dari tangan pertama untuk kebutuhan merek pribadi maupun pasokan proyek kontraktor.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">WILLOCOAT</div>
+          <p class="footer-text"><strong>UKM Willocoat Beringin</strong> — Produsen &amp; Peracik Cat Tembok Rumahan Sejak 2013 (Legalitas Izin Kelurahan).</p>
+          <p class="footer-text" style="color:#FDE68A;font-weight:600;">"Harga Sesuai Desain, Pesan–Racik–Kirim–Bayar"</p>
+        </div>
+
+        <div>
+          <div class="footer-title">Lokasi &amp; Jam Operasional</div>
+          <p class="footer-text">Kemiling, Bandar Lampung</p>
+          <p class="footer-text">Layanan Antar: Bandar Lampung &amp; Sekitarnya</p>
+          <p class="footer-text">Senin – Sabtu, 08.00 – 17.00 WIB</p>
+        </div>
+
+        <div>
+          <div class="footer-title">Media Sosial &amp; Kontak</div>
+          <p class="footer-text">Ikuti video demo racikan &amp; uji daya tutup kami:</p>
+          <div class="social-links">
+            <a href="#" id="linkTikTok" target="_blank" rel="noopener" class="social-btn">TikTok</a>
+            <a href="#" id="linkFacebook" target="_blank" rel="noopener" class="social-btn">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Willocoat • Proyek PaintReach (Technopreneurship MMT)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" class="floating-wa js-wa-link" data-wa-msg="Halo Willocoat, saya melihat website PaintReach dan ingin bertanya seputar cat tembok racikan." aria-label="Chat WhatsApp Willocoat">
+    <span>💬</span> Chat WA
+  </a>
+
+  <!-- ========================================================================
+       JAVASCRIPT: KONFIGURASI, KALKULATOR, SLIDER BEFORE/AFTER, & FAQ
+       ======================================================================== -->
+  <script>
+    // ========================================================================
+    // KONFIGURASI MUDAH DIEDIT — GANTI NOMOR WA & LINK SOSMED DI SINI SAJA
+    // ========================================================================
+    const KONFIG = {
+      nomorWA: "6285100581530", // Nomor WhatsApp Willocoat: +62 851-0058-1530 (awali 62, tanpa tanda + atau 0)
+      linkTikTok: "https://www.facebook.com/share/1Hg2tZUfPu/",
+      linkFacebook: "https://www.facebook.com/share/18efw3Dpdm/"
+    };
+
+    // Fungsi pembantu pembuat tautan WhatsApp dinamis
+    function buatLinkWA(pesan) {
+      return `https://wa.me/${KONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    // Format angka ke Rupiah (Rp)
+    function formatRupiah(angka) {
+      return "Rp" + angka.toLocaleString("id-ID");
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. Pasang semua tautan WhatsApp & Media Sosial dari KONFIG
+      document.querySelectorAll(".js-wa-link").forEach(function (el) {
+        const pesan = el.getAttribute("data-wa-msg") || "Halo Willocoat, saya ingin konsultasi cat tembok.";
+        el.setAttribute("href", buatLinkWA(pesan));
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+      });
+
+      const elTikTok = document.getElementById("linkTikTok");
+      const elFacebook = document.getElementById("linkFacebook");
+      if (elTikTok) elTikTok.setAttribute("href", KONFIG.linkTikTok);
+      if (elFacebook) elFacebook.setAttribute("href", KONFIG.linkFacebook);
+
+      // 2. Menu Hamburger Mobile
+      const navToggle = document.getElementById("navToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      navToggle.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 3. Kalkulator Estimasi Cat & Anggaran
+      const dataKelas = {
+        ekonomis: { nama: "Kelas Ekonomis", min: 23000, max: 35000 },
+        standar: { nama: "Kelas Standar (Favorit)", min: 40000, max: 65000 },
+        premium: { nama: "Kelas Premium / Khusus", min: 70000, max: 100000 }
+      };
+
+      let modeHitung = "kg";
+      let warnaAktif = "Putih Bersih";
+
+      const modeKgBtn = document.getElementById("modeKg");
+      const modeAreaBtn = document.getElementById("modeArea");
+      const inputLabel = document.getElementById("inputLabel");
+      const inputHint = document.getElementById("inputHint");
+      const calcInput = document.getElementById("calcInput");
+      const calcTier = document.getElementById("calcTier");
+      const resColorBox = document.getElementById("resColorBox");
+      const resColorName = document.getElementById("resColorName");
+      const resTierName = document.getElementById("resTierName");
+      const resKg = document.getElementById("resKg");
+      const resPrice = document.getElementById("resPrice");
+      const btnSendEstimate = document.getElementById("btnSendEstimate");
+
+      function hitungEstimasi() {
+        const nilai = Math.max(1, parseFloat(calcInput.value) || 1);
+        const kelas = dataKelas[calcTier.value];
+        // Asumsi praktis: 1 kg cat untuk ±4 m² (2 lapis)
+        const butuhKg = modeHitung === "kg" ? Math.ceil(nilai) : Math.ceil(nilai / 4);
+        const totalMin = butuhKg * kelas.min;
+        const totalMax = butuhKg * kelas.max;
+        const teksHarga = `${formatRupiah(totalMin)} – ${formatRupiah(totalMax)}`;
+
+        resTierName.textContent = kelas.nama;
+        resKg.textContent = modeHitung === "area"
+          ? `${butuhKg} kg (untuk ±${nilai} m²)`
+          : `${butuhKg} kg`;
+        resPrice.textContent = teksHarga;
+
+        const detailInput = modeHitung === "area"
+          ? `Luas dinding ${nilai} m² (estimasi ${butuhKg} kg)`
+          : `Jumlah ${butuhKg} kg`;
+
+        const pesanWA = `Halo Willocoat, saya sudah mencoba simulasi di website:\n- Kebutuhan: ${detailInput}\n- Pilihan Kelas: ${kelas.nama}\n- Referensi Warna: ${warnaAktif}\n- Estimasi Anggaran: ${teksHarga}\n\nMohon bantu konsultasi dan jadwal raciknya ya.`;
+        btnSendEstimate.setAttribute("href", buatLinkWA(pesanWA));
+        btnSendEstimate.setAttribute("target", "_blank");
+        btnSendEstimate.setAttribute("rel", "noopener");
+      }
+
+      [modeKgBtn, modeAreaBtn].forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          modeHitung = btn.getAttribute("data-mode");
+          modeKgBtn.classList.toggle("active", modeHitung === "kg");
+          modeAreaBtn.classList.toggle("active", modeHitung === "area");
+          if (modeHitung === "kg") {
+            inputLabel.textContent = "2. Masukkan Jumlah Cat (kg)";
+            inputHint.textContent = "Minimal 1 kg (mengikuti jadwal batching) hingga 1.000 kg (1 ton).";
+            calcInput.value = 5;
+          } else {
+            inputLabel.textContent = "2. Masukkan Luas Dinding (m²)";
+            inputHint.textContent = "Asumsi praktis 1 kg cat untuk ±4 m² (2 lapis pengecatan).";
+            calcInput.value = 20;
+          }
+          hitungEstimasi();
+        });
+      });
+
+      calcInput.addEventListener("input", hitungEstimasi);
+      calcTier.addEventListener("change", hitungEstimasi);
+
+      document.querySelectorAll(".color-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".color-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          warnaAktif = chip.getAttribute("data-color");
+          const hex = chip.getAttribute("data-hex");
+          resColorName.textContent = warnaAktif;
+          resColorBox.style.background = hex;
+          hitungEstimasi();
+        });
+      });
+
+      hitungEstimasi();
+
+      // 4. Slider Interaktif Before & After (Mouse & Touch)
+      const baContainer = document.getElementById("baContainer");
+      const baBefore = document.getElementById("baBefore");
+      const baBeforeInner = document.getElementById("baBeforeInner");
+      const baHandle = document.getElementById("baHandle");
+      let sedangGeser = false;
+
+      function sinkronLebarBefore() {
+        baBeforeInner.style.width = baContainer.offsetWidth + "px";
+      }
+
+      function perbaruiSlider(clientX) {
+        const rect = baContainer.getBoundingClientRect();
+        let posisi = ((clientX - rect.left) / rect.width) * 100;
+        posisi = Math.max(5, Math.min(95, posisi));
+        baBefore.style.width = posisi + "%";
+        baHandle.style.left = posisi + "%";
+      }
+
+      baContainer.addEventListener("mousedown", function (e) {
+        sedangGeser = true;
+        perbaruiSlider(e.clientX);
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (sedangGeser) perbaruiSlider(e.clientX);
+      });
+      window.addEventListener("mouseup", function () {
+        sedangGeser = false;
+      });
+
+      baContainer.addEventListener("touchstart", function (e) {
+        sedangGeser = true;
+        if (e.touches[0]) perbaruiSlider(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener("touchmove", function (e) {
+        if (sedangGeser && e.touches[0]) perbaruiSlider(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener("touchend", function () {
+        sedangGeser = false;
+      });
+
+      window.addEventListener("resize", sinkronLebarBefore);
+      sinkronLebarBefore();
+
+      // 5. FAQ Accordion
+      document.querySelectorAll(".faq-question").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const item = btn.parentElement;
+          const sedangBuka = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+          if (!sedangBuka) item.classList.add("open");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
