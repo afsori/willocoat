@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Willocoat — Produsen Cat Tembok Rumahan | Harga Sesuai Desain</title>
+  <title>Willocoat — Produsen Cat Tembok Rumahan | PaintReach</title>
   <meta name="description" content="UKM Willocoat Beringin — Produsen & peracik cat tembok rumahan sejak 2013 di Kemiling, Bandar Lampung. Harga sesuai desain mulai Rp23.000/kg, jasa upgrade cat, dan maklon kapasitas 1 ton." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter (dengan fallback sans-serif) -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       VARIABEL WARNA & RESET DASAR (MOBILE-FIRST)
+       1. VARIABEL TEMA & RESET DASAR (MOBILE-FIRST)
        ========================================================================== */
     :root {
       --navy: #1B365D;
@@ -25,6 +25,9 @@
       --teal-light: #E6F4F1;
       --wa-green: #25D366;
       --wa-green-dark: #1EBE5D;
+      --fb-blue: #1877F2;
+      --fb-blue-dark: #1464CC;
+      --danger: #DC2626;
       --bg-white: #FFFFFF;
       --bg-soft: #F4F7FB;
       --text-main: #1E293B;
@@ -34,7 +37,7 @@
       --radius-sm: 10px;
       --shadow-sm: 0 2px 10px rgba(27, 54, 93, 0.06);
       --shadow-md: 0 10px 28px rgba(27, 54, 93, 0.10);
-      --transition: all 0.25s ease;
+      --transition: all 0.22s ease;
     }
 
     *, *::before, *::after {
@@ -43,9 +46,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -61,42 +62,28 @@
       line-height: 1.25;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
     .container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
-    section {
-      padding: 64px 0;
-    }
-
-    .section-soft {
-      background-color: var(--bg-soft);
-    }
+    section { padding: 60px 0; }
+    .section-soft { background-color: var(--bg-soft); }
 
     .section-header {
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 40px;
+      max-width: 720px;
+      margin: 0 auto 36px;
     }
 
     .section-tag {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -104,86 +91,111 @@
       background: rgba(43, 92, 143, 0.1);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.5rem, 4vw, 2.15rem);
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
+    .section-header p { color: var(--text-muted); font-size: 0.96rem; }
 
     /* ==========================================================================
-       TOMBOL (CTA)
+       2. TOMBOL & TOAST NOTIFIKASI (PENGGANTI ALERT)
        ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
+      padding: 12px 20px;
       border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       transition: var(--transition);
       text-align: center;
-      min-height: 46px;
+      min-height: 44px;
     }
+
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; min-height: 36px; }
+    .btn-full { width: 100%; }
 
     .btn-wa {
       background-color: var(--wa-green);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
     }
+    .btn-wa:hover { background-color: var(--wa-green-dark); transform: translateY(-2px); }
 
-    .btn-wa:hover {
-      background-color: var(--wa-green-dark);
-      transform: translateY(-2px);
+    .btn-fb {
+      background-color: var(--fb-blue);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 119, 242, 0.28);
     }
+    .btn-fb:hover { background-color: var(--fb-blue-dark); transform: translateY(-2px); }
+
+    .btn-navy { background-color: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background-color: var(--steel); transform: translateY(-2px); }
+
+    .btn-teal { background-color: var(--teal); color: #FFFFFF; }
+    .btn-teal:hover { background-color: #0b5d56; transform: translateY(-2px); }
+
+    .btn-amber { background-color: var(--amber); color: #FFFFFF; }
+    .btn-amber:hover { background-color: #b17816; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      background: var(--bg-white);
+    }
+    .btn-outline:hover { background: var(--bg-soft); border-color: var(--steel); }
 
     .btn-outline-light {
       border: 1.5px solid rgba(255, 255, 255, 0.65);
       color: #FFFFFF;
       background: rgba(255, 255, 255, 0.08);
     }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.18); border-color: #FFFFFF; }
 
-    .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: #FFFFFF;
-    }
-
-    .btn-navy {
-      background-color: var(--navy);
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--navy-dark);
       color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      max-width: 92vw;
+      text-align: center;
     }
-
-    .btn-navy:hover {
-      background-color: var(--steel);
-      transform: translateY(-2px);
-    }
-
-    .btn-teal {
-      background-color: var(--teal);
-      color: #FFFFFF;
-    }
-
-    .btn-teal:hover {
-      background-color: #0b5d56;
-      transform: translateY(-2px);
-    }
-
-    .btn-full {
-      width: 100%;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { background: var(--teal); }
+    .toast.error { background: var(--danger); }
 
     /* ==========================================================================
-       1. NAVBAR STICKY & HAMBURGER MENU
+       3. REF BANNER & NAVBAR STICKY
        ========================================================================== */
+    .ref-banner {
+      display: none;
+      background: var(--amber-light);
+      color: var(--navy);
+      border-bottom: 1px solid #F3D9A4;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 16px;
+    }
+    .ref-banner.active { display: block; }
+
     .navbar {
       position: sticky;
       top: 0;
@@ -197,52 +209,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 68px;
+      gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
+    .brand { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-size: 1.28rem; font-weight: 800; letter-spacing: 0.04em; color: var(--navy); }
+    .brand-sub { font-size: 0.7rem; font-weight: 600; color: var(--amber); }
 
-    .brand-name {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    .nav-links { display: none; align-items: center; gap: 20px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--text-main); transition: var(--transition); }
+    .nav-links a:hover { color: var(--steel); }
+
+    .nav-portal-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(27, 54, 93, 0.08);
       color: var(--navy);
-    }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--amber);
-      letter-spacing: 0.03em;
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid rgba(27, 54, 93, 0.16);
       transition: var(--transition);
     }
-
-    .nav-links a:hover {
-      color: var(--steel);
-    }
+    .nav-portal-btn:hover { background: var(--navy); color: #FFFFFF; }
 
     .nav-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 8px;
       color: var(--navy);
       background: var(--bg-soft);
@@ -253,33 +249,28 @@
       flex-direction: column;
       background: var(--bg-white);
       border-top: 1px solid var(--border);
-      padding: 12px 20px 20px;
+      padding: 12px 18px 18px;
       gap: 6px;
       box-shadow: var(--shadow-md);
     }
-
-    .mobile-menu.open {
-      display: flex;
-    }
-
-    .mobile-menu a {
-      padding: 12px 10px;
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a, .mobile-menu button {
+      padding: 11px 12px;
       font-weight: 600;
       color: var(--navy);
       border-radius: 8px;
+      text-align: left;
+      font-size: 0.94rem;
     }
-
-    .mobile-menu a:hover {
-      background: var(--bg-soft);
-    }
+    .mobile-menu a:hover, .mobile-menu button:hover { background: var(--bg-soft); }
 
     /* ==========================================================================
-       HERO SECTION
+       4. HERO SECTION
        ========================================================================== */
     .hero {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--steel) 100%);
       color: #FFFFFF;
-      padding: 64px 0 72px;
+      padding: 58px 0 68px;
       position: relative;
       overflow: hidden;
     }
@@ -292,15 +283,11 @@
       width: 320px;
       height: 320px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(200, 138, 30, 0.22) 0%, rgba(200, 138, 30, 0) 70%);
+      background: radial-gradient(circle, rgba(200, 138, 30, 0.24) 0%, rgba(200, 138, 30, 0) 70%);
       pointer-events: none;
     }
 
-    .hero-content {
-      max-width: 780px;
-      position: relative;
-      z-index: 1;
-    }
+    .hero-content { max-width: 820px; position: relative; z-index: 1; }
 
     .hero-pill {
       display: inline-flex;
@@ -313,35 +300,30 @@
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
       color: #FFFFFF;
-      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-size: clamp(1.85rem, 4.8vw, 2.9rem);
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-sub {
-      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 28px;
-      max-width: 680px;
+      font-size: clamp(0.96rem, 2.2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 26px;
+      max-width: 700px;
     }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
 
     .hero-badges {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      padding-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
@@ -355,10 +337,10 @@
     }
 
     .hero-badge-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      background: rgba(200, 138, 30, 0.22);
+      background: rgba(200, 138, 30, 0.25);
       color: #FCD34D;
       display: inline-flex;
       align-items: center;
@@ -367,32 +349,27 @@
     }
 
     /* ==========================================================================
-       2. KATALOG 3 KELAS HARGA
+       5. KATALOG 3 KELAS HARGA & BANNER PRODUK FACEBOOK
        ========================================================================== */
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
-      margin-bottom: 28px;
+      gap: 22px;
+      margin-bottom: 24px;
     }
 
     .price-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 24px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-sm);
       transition: var(--transition);
       position: relative;
     }
-
-    .price-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
+    .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .price-card.featured {
       border: 2px solid var(--amber);
       box-shadow: 0 12px 30px rgba(200, 138, 30, 0.14);
@@ -401,10 +378,10 @@
     .badge-popular {
       position: absolute;
       top: -13px;
-      right: 20px;
+      right: 18px;
       background: var(--amber);
       color: #FFFFFF;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -412,172 +389,172 @@
       border-radius: 999px;
     }
 
-    .price-tier {
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
+    .price-tier { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; }
     .price-range {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--steel);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
+    .price-card.featured .price-range { color: var(--amber); }
+    .price-range span { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); }
 
-    .price-card.featured .price-range {
-      color: var(--amber);
-    }
-
-    .price-range span {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .price-desc {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      flex-grow: 1;
-    }
-
+    .price-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; flex-grow: 1; }
     .price-points {
       list-style: none;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       font-size: 0.88rem;
-      color: var(--text-main);
     }
-
-    .price-points li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .price-points li::before {
-      content: "✓";
-      color: var(--teal);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
+    .price-points li { display: flex; align-items: flex-start; gap: 8px; }
+    .price-points li::before { content: "✓"; color: var(--teal); font-weight: 800; flex-shrink: 0; }
 
     .ops-note {
       background: var(--amber-light);
       border-left: 4px solid var(--amber);
       border-radius: var(--radius-sm);
-      padding: 18px 20px;
-      font-size: 0.92rem;
-      color: var(--text-main);
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
     }
 
-    .ops-note strong {
-      color: var(--navy);
+    .fb-banner {
+      background: linear-gradient(135deg, #EEF4FF 0%, #FFFFFF 100%);
+      border: 1.5px solid #BFDBFE;
+      border-left: 6px solid var(--fb-blue);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
     }
+
+    .fb-banner-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .fb-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--fb-blue);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fb-banner h3 { font-size: 1.2rem; color: var(--navy); }
+    .fb-banner p { font-size: 0.92rem; color: var(--text-muted); }
 
     /* ==========================================================================
-       3. KALKULATOR INTERAKTIF ESTIMASI CAT & ANGGARAN
+       6. KATALOG 28 WARNA + KALKULATOR ESTIMASI CAT
        ========================================================================== */
     .calc-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 22px;
+      padding: 24px 18px;
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
     }
 
-    .form-group {
-      margin-bottom: 20px;
-    }
-
+    .form-group { margin-bottom: 18px; }
     .form-label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .mode-btn {
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text-muted);
       background: var(--bg-soft);
       transition: var(--transition);
     }
+    .mode-btn.active { border-color: var(--navy); background: var(--navy); color: #FFFFFF; }
 
-    .mode-btn.active {
-      border-color: var(--navy);
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-
-    .form-input, .form-select {
+    .form-input, .form-select, .form-textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--text-main);
       background: var(--bg-white);
       transition: var(--transition);
     }
-
-    .form-input:focus, .form-select:focus {
+    .form-textarea { min-height: 92px; resize: vertical; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
       outline: none;
       border-color: var(--steel);
       box-shadow: 0 0 0 3px rgba(43, 92, 143, 0.14);
     }
+    .input-hint { font-size: 0.79rem; color: var(--text-muted); margin-top: 5px; }
 
-    .input-hint {
-      font-size: 0.8rem;
+    /* Filter Kategori Warna */
+    .color-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .color-tab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-soft);
       color: var(--text-muted);
-      margin-top: 6px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .color-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
     }
 
-    /* Palet Warna Interaktif */
     .color-palette {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 8px;
+      max-height: 245px;
+      overflow-y: auto;
+      padding: 4px 2px;
     }
 
     .color-chip {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      border-radius: 9px;
       border: 1.5px solid var(--border);
       background: var(--bg-white);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-main);
       transition: var(--transition);
       text-align: left;
     }
-
     .color-chip.active {
       border-color: var(--navy);
       background: var(--bg-soft);
-      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.15);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.16);
     }
 
     .swatch {
@@ -588,123 +565,110 @@
       flex-shrink: 0;
     }
 
+    .custom-color-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1.5px dashed var(--steel);
+      flex-wrap: wrap;
+    }
+    .custom-color-left { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 700; color: var(--navy); }
+    .custom-color-input {
+      width: 40px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
     /* Panel Hasil Kalkulator */
     .calc-result {
       background: linear-gradient(160deg, var(--navy) 0%, var(--steel) 100%);
       color: #FFFFFF;
       border-radius: var(--radius);
-      padding: 26px 22px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
+    .calc-result h3 { color: #FFFFFF; font-size: 1.12rem; margin-bottom: 4px; }
 
-    .calc-result h3 {
-      color: #FFFFFF;
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-    }
-
-    .result-preview-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 12px 14px;
+    /* Pratinjau Dinding Mini di Kalkulator */
+    .wall-preview {
       border-radius: var(--radius-sm);
+      padding: 16px;
+      min-height: 106px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 -18px 24px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.25s ease;
     }
-
-    .result-color-box {
-      width: 40px;
-      height: 40px;
+    .wall-preview-badge {
+      background: rgba(18, 38, 67, 0.85);
+      color: #FFFFFF;
+      padding: 6px 10px;
       border-radius: 8px;
-      border: 2px solid #FFFFFF;
-      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .result-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      gap: 10px;
     }
-
     .result-big {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: #FDE68A;
+      text-align: right;
     }
 
     /* ==========================================================================
-       4. LAYANAN UNGGULAN (UPGRADE CAT & MAKLON)
+       7. LAYANAN UNGGULAN, GALERI BEFORE & AFTER, ALUR, Q&A, FAQ
        ========================================================================== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
     .service-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 30px 24px;
+      padding: 28px 22px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
-
-    .service-card.teal-accent {
-      border-top: 5px solid var(--teal);
-    }
-
-    .service-card.navy-accent {
-      border-top: 5px solid var(--navy);
-    }
-
+    .service-card.teal-accent { border-top: 5px solid var(--teal); }
+    .service-card.navy-accent { border-top: 5px solid var(--navy); }
     .service-badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .badge-teal {
-      background: var(--teal-light);
-      color: var(--teal);
-    }
-
-    .badge-navy {
-      background: rgba(27, 54, 93, 0.1);
-      color: var(--navy);
-    }
-
-    .service-card h3 {
-      font-size: 1.35rem;
       margin-bottom: 10px;
     }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+    .badge-navy { background: rgba(27, 54, 93, 0.1); color: var(--navy); }
+    .service-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .service-card p { color: var(--text-muted); font-size: 0.94rem; }
 
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* ==========================================================================
-       5. GALERI BEFORE & AFTER INTERAKTIF, ALUR PEMESANAN, & FAQ
-       ========================================================================== */
-    .ba-wrapper {
-      max-width: 780px;
-      margin: 0 auto 20px;
-    }
-
+    /* Before After Slider */
+    .ba-wrapper { max-width: 780px; margin: 0 auto 20px; }
     .ba-container {
       position: relative;
       width: 100%;
@@ -717,27 +681,18 @@
       cursor: ew-resize;
       border: 2px solid var(--border);
     }
-
-    .ba-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Ilustrasi Dinding AFTER (Rapi Cerah Merata - Willocoat) */
+    .ba-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
     .ba-after {
-      background: linear-gradient(180deg, #E8F1F8 0%, #D9E8F5 100%);
+      background-color: #F8FAFC;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.06) 100%);
+      transition: background-color 0.25s ease;
     }
-
-    /* Ilustrasi Dinding BEFORE (Kusam, Belang, Mengapur) */
     .ba-before {
       width: 50%;
       overflow: hidden;
       z-index: 2;
       border-right: 3px solid #FFFFFF;
     }
-
     .ba-before-inner {
       position: absolute;
       inset: 0;
@@ -750,38 +705,25 @@
         radial-gradient(circle at 48% 20%, rgba(235, 230, 220, 0.55) 0%, transparent 25%),
         repeating-linear-gradient(125deg, rgba(90, 82, 70, 0.08) 0px, rgba(90, 82, 70, 0.08) 12px, transparent 12px, transparent 28px);
     }
-
     .ba-label {
       position: absolute;
-      top: 14px;
-      padding: 6px 12px;
+      top: 12px;
+      padding: 5px 11px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       z-index: 4;
       pointer-events: none;
     }
-
-    .ba-label-before {
-      left: 14px;
-      background: rgba(30, 41, 59, 0.8);
-      color: #FFFFFF;
-    }
-
-    .ba-label-after {
-      right: 14px;
-      background: var(--teal);
-      color: #FFFFFF;
-    }
-
+    .ba-label-before { left: 12px; background: rgba(30, 41, 59, 0.82); color: #FFFFFF; }
+    .ba-label-after { right: 12px; background: var(--teal); color: #FFFFFF; }
     .ba-handle {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #FFFFFF;
       color: var(--navy);
@@ -789,83 +731,67 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1rem;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
       z-index: 5;
       pointer-events: none;
     }
-
-    .ba-caption {
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
+    .ba-caption { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; }
 
     .disclaimer-box {
       max-width: 780px;
-      margin: 18px auto 0;
+      margin: 16px auto 0;
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-left: 4px solid var(--steel);
       border-radius: var(--radius-sm);
-      padding: 14px 18px;
-      font-size: 0.86rem;
+      padding: 14px 16px;
+      font-size: 0.85rem;
       color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* Alur Pemesanan 4 Langkah */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-top: 48px;
-    }
-
+    /* Alur 4 Langkah */
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
     .step-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 20px;
+      padding: 20px 18px;
       display: flex;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
       box-shadow: var(--shadow-sm);
     }
-
     .step-num {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: var(--navy);
       color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
+    .step-card h4 { font-size: 0.98rem; margin-bottom: 4px; }
+    .step-card p { font-size: 0.86rem; color: var(--text-muted); }
 
-    .step-card h4 {
-      font-size: 1rem;
-      margin-bottom: 4px;
+    /* Q&A Form & FAQ */
+    .qa-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .qa-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
     }
+    .qa-box h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .qa-box p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
 
-    .step-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
     .faq-item {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -873,185 +799,400 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
-
     .faq-question {
       width: 100%;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       text-align: left;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.93rem;
       color: var(--navy);
     }
-
-    .faq-icon {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--steel);
-      transition: transform 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      color: var(--amber);
-    }
-
+    .faq-icon { font-size: 1.2rem; font-weight: 700; color: var(--steel); transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--amber); }
     .faq-answer {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
-      padding: 0 20px;
-      font-size: 0.92rem;
+      padding: 0 18px;
+      font-size: 0.89rem;
       color: var(--text-muted);
     }
-
-    .faq-item.open .faq-answer {
-      max-height: 300px;
-      padding: 0 20px 18px;
-    }
+    .faq-item.open .faq-answer { max-height: 280px; padding: 0 18px 16px; }
 
     /* ==========================================================================
-       FOOTER & FLOATING WHATSAPP
+       8. FOOTER & FLOATING WA
        ========================================================================== */
-    footer {
-      background: var(--navy-dark);
-      color: rgba(255, 255, 255, 0.85);
-      padding: 52px 0 28px;
-    }
-
+    footer { background: var(--navy-dark); color: rgba(255, 255, 255, 0.85); padding: 48px 0 26px; }
     .footer-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
-      padding-bottom: 32px;
+      gap: 24px;
+      padding-bottom: 28px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-
-    .footer-brand {
-      color: #FFFFFF;
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
+    .footer-brand { color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
     .footer-title {
       color: #FDE68A;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 700;
       margin-bottom: 10px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-
-    .footer-text {
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
+    .footer-text { font-size: 0.88rem; margin-bottom: 6px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .social-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: var(--transition);
     }
-
-    .social-btn:hover {
-      background: var(--steel);
-    }
+    .social-btn:hover { background: var(--steel); }
+    .social-btn.fb { background: var(--fb-blue); }
+    .social-btn.fb:hover { background: var(--fb-blue-dark); }
 
     .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.7);
       text-align: center;
-      padding-top: 22px;
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.65);
     }
 
-    /* Floating WhatsApp Button */
     .floating-wa {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 999;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: var(--wa-green);
       color: #FFFFFF;
-      padding: 13px 18px;
+      padding: 12px 17px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
       animation: pulseWA 2.4s infinite;
     }
-
-    .floating-wa:hover {
-      background: var(--wa-green-dark);
-      transform: translateY(-2px);
-    }
+    .floating-wa:hover { background: var(--wa-green-dark); transform: translateY(-2px); }
 
     @keyframes pulseWA {
       0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
       100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
     }
 
     /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       9. PORTAL INTERNAL TIM (FULLSCREEN OVERLAY MODAL)
+       ========================================================================== */
+    .portal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--bg-soft);
+      overflow-y: auto;
+    }
+    .portal-overlay.open { display: block; }
+
+    .portal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2010;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 14px 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .portal-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .portal-title { font-size: 1.05rem; font-weight: 800; color: #FFFFFF; }
+    .portal-sub { font-size: 0.76rem; color: #FDE68A; }
+
+    /* PIN Gate */
+    .pin-gate {
+      max-width: 420px;
+      margin: 60px auto;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .pin-gate h3 { margin-bottom: 8px; }
+    .pin-gate p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+    .pin-hint {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--steel);
+      background: var(--bg-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Portal Tabs */
+    .portal-body { padding: 24px 0 60px; }
+    .portal-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+    }
+    .portal-tab {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--bg-white);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .portal-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .panel-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .panel-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .panel-desc { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .kpi-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .kpi-label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .kpi-val.teal { color: var(--teal); }
+    .kpi-val.amber { color: var(--amber); }
+
+    /* Progress Bar BEP */
+    .bep-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--amber-light);
+      border: 1px solid #F3D9A4;
+      border-radius: var(--radius-sm);
+    }
+    .bep-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .progress-track { width: 100%; height: 12px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--teal)); width: 0%; transition: width 0.4s ease; }
+
+    /* QR Box */
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .qr-box img { width: 180px; height: 180px; border-radius: 8px; background: #FFFFFF; padding: 8px; border: 1px solid var(--border); }
+
+    /* Tabel Responsif */
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--bg-soft); color: var(--navy); font-weight: 700; white-space: nowrap; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-pending { background: #FEF3C7; color: #92400E; }
+    .status-acc { background: #D1FAE5; color: #065F46; }
+
+    /* Tiket Verifikasi Masuk */
+    .ticket-alert {
+      display: none;
+      background: #ECFDF5;
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .ticket-alert.show { display: block; }
+
+    /* Modal Nota Digital ACC */
+    .nota-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(18, 38, 67, 0.72);
+      padding: 20px 14px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .nota-modal.open { display: flex; }
+
+    .nota-sheet {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 560px;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      position: relative;
+      margin: auto;
+    }
+    .nota-stamp {
+      display: inline-block;
+      border: 2.5px solid var(--teal);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 8px;
+      transform: rotate(-3deg);
+    }
+    .nota-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 16px;
+    }
+    .nota-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+      gap: 12px;
+    }
+    .nota-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 14px;
+      margin: 14px 0;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+    .nota-sign {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .nota-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS & @MEDIA PRINT KHUSUS NOTA
        ========================================================================== */
     @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
+      .nav-links { display: flex; }
+      .nav-toggle, .mobile-menu { display: none !important; }
+      .hero-badges { grid-template-columns: repeat(3, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+      .fb-banner { flex-direction: row; align-items: center; }
+      .calc-card { grid-template-columns: 1.25fr 0.85fr; padding: 32px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(4, 1fr); }
+      .step-card { flex-direction: column; }
+      .qa-grid { grid-template-columns: 1fr 1.1fr; }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #notaSheet, #notaSheet * { visibility: visible !important; }
+      #notaModal {
+        position: static !important;
+        display: block !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
       }
-      .nav-toggle, .mobile-menu {
-        display: none !important;
+      #notaSheet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1;
       }
-      .hero-badges {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .pricing-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .calc-card {
-        grid-template-columns: 1.2fr 0.9fr;
-        padding: 36px;
-      }
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .steps-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .step-card {
-        flex-direction: column;
-      }
-      .footer-grid {
-        grid-template-columns: 1.4fr 1fr 1fr;
-      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Banner Sumber Pelacak (?ref=...) -->
+  <div id="refBanner" class="ref-banner"></div>
+
   <!-- ========================================================================
-       1. NAVBAR STICKY
+       BAGIAN 1: HALAMAN PEMBELI (DEPAN)
        ======================================================================== -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -1062,10 +1203,11 @@
 
       <nav class="nav-links" aria-label="Navigasi Utama">
         <a href="#katalog">Katalog</a>
-        <a href="#simulasi">Simulasi</a>
+        <a href="#simulasi">Warna &amp; Simulasi</a>
         <a href="#layanan">Layanan</a>
-        <a href="#galeri">Galeri</a>
-        <a href="#faq">FAQ</a>
+        <a href="#produk-fb">Produk FB</a>
+        <a href="#tanya-jawab">Tanya Jawab</a>
+        <button type="button" class="nav-portal-btn js-open-portal">🔐 Portal Tim</button>
       </nav>
 
       <button class="nav-toggle" id="navToggle" aria-label="Buka Menu" aria-expanded="false">
@@ -1077,60 +1219,48 @@
       </button>
     </div>
 
-    <!-- Menu Mobile -->
     <div class="mobile-menu" id="mobileMenu">
       <a href="#katalog">Katalog 3 Kelas Harga</a>
-      <a href="#simulasi">Simulasi Estimasi Cat</a>
-      <a href="#layanan">Layanan Upgrade & Maklon</a>
-      <a href="#galeri">Galeri Before & After</a>
-      <a href="#faq">Pertanyaan Umum (FAQ)</a>
+      <a href="#simulasi">28 Warna &amp; Kalkulator Cat</a>
+      <a href="#layanan">Layanan Upgrade &amp; Maklon</a>
+      <a href="#produk-fb">Produk Asli di Facebook</a>
+      <a href="#tanya-jawab">Tanya Jawab &amp; FAQ</a>
+      <button type="button" class="js-open-portal" style="color:var(--amber);">🔐 Masuk Portal Internal Tim</button>
     </div>
   </header>
 
-  <!-- ========================================================================
-       HERO SECTION
-       ======================================================================== -->
+  <!-- HERO SECTION -->
   <section class="hero">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-pill">
-          <span>★</span> UKM Willocoat Beringin • Kemiling, Bandar Lampung
-        </div>
+        <div class="hero-pill">★ UKM Willocoat Beringin • Kemiling, Bandar Lampung</div>
         <h1>Cat Tembok Racikan Langsung Produsen — Harga Sesuai Desain</h1>
         <p class="hero-sub">
-          Sistem <strong>Pesan → Racik → Kirim → Bayar Setelah Diterima</strong>. Tanpa biaya kemasan &amp; merek mahal, kualitas fleksibel mulai Rp23.000/kg untuk rumah tangga, tukang, hingga kemitraan maklon kapasitas 1 ton.
+          Sistem <strong>Pesan → Racik → Kirim → Bayar Setelah Diterima</strong>. Tanpa biaya kemasan &amp; merek mahal, kualitas fleksibel mulai Rp23.000/kg untuk rumah tangga, tukang, jasa upgrade cat, hingga kemitraan maklon kapasitas 1 ton.
         </p>
 
         <div class="hero-cta">
           <a href="#" class="btn btn-wa js-wa-link" data-wa-msg="Halo Willocoat, saya ingin konsultasi mengenai racikan cat tembok sesuai kebutuhan saya.">
-            <span>💬</span> Konsultasi via WhatsApp
+            💬 Konsultasi via WhatsApp
           </a>
-          <a href="#katalog" class="btn btn-outline-light">
-            Lihat 3 Kelas Harga ↓
+          <a href="https://www.facebook.com/share/18efw3Dpdm/" target="_blank" rel="noopener" class="btn btn-fb js-fb-link">
+            📘 Lihat Produk di Facebook ↗
+          </a>
+          <a href="#simulasi" class="btn btn-outline-light">
+            🎨 Pilih Warna &amp; Hitung Harga
           </a>
         </div>
 
         <div class="hero-badges">
-          <div class="hero-badge">
-            <span class="hero-badge-icon">✓</span>
-            <span>Beroperasi Sejak 2013</span>
-          </div>
-          <div class="hero-badge">
-            <span class="hero-badge-icon">✓</span>
-            <span>Bayar Saat Barang Sampai</span>
-          </div>
-          <div class="hero-badge">
-            <span class="hero-badge-icon">✓</span>
-            <span>Kapasitas Hingga 1 Ton</span>
-          </div>
+          <div class="hero-badge"><span class="hero-badge-icon">✓</span><span>Beroperasi Sejak 2013</span></div>
+          <div class="hero-badge"><span class="hero-badge-icon">✓</span><span>Bayar Saat Barang Sampai</span></div>
+          <div class="hero-badge"><span class="hero-badge-icon">✓</span><span>Kapasitas Hingga 1 Ton</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       2. KATALOG 3 KELAS HARGA (CUSTOM FORMULATION)
-       ======================================================================== -->
+  <!-- KATALOG 3 KELAS HARGA + BANNER PRODUK FACEBOOK -->
   <section id="katalog" class="section-soft">
     <div class="container">
       <div class="section-header">
@@ -1140,7 +1270,6 @@
       </div>
 
       <div class="pricing-grid">
-        <!-- Kartu 1: Ekonomis -->
         <article class="price-card">
           <h3 class="price-tier">Kelas Ekonomis</h3>
           <div class="price-range">Rp23.000 – Rp35.000 <span>/ kg</span></div>
@@ -1155,7 +1284,6 @@
           </a>
         </article>
 
-        <!-- Kartu 2: Standar (Favorit) -->
         <article class="price-card featured">
           <span class="badge-popular">Paling Diminati</span>
           <h3 class="price-tier">Kelas Standar (Favorit)</h3>
@@ -1171,7 +1299,6 @@
           </a>
         </article>
 
-        <!-- Kartu 3: Premium -->
         <article class="price-card">
           <h3 class="price-tier">Kelas Premium / Khusus</h3>
           <div class="price-range">Rp70.000 – Rp100.000 <span>/ kg</span></div>
@@ -1190,22 +1317,35 @@
       <div class="ops-note">
         <strong>Catatan Operasional Kemasan &amp; Produksi:</strong> Seluruh cat Willocoat dikemas menggunakan <strong>plastik tahan kimia per kilogram</strong> (polosan tanpa biaya merek mahal). Pembelian eceran mulai <strong>1 kg</strong> tetap dilayani mengikuti jadwal racikan pesanan lain (<em>batching</em>), sedangkan pesanan reguler maupun volume besar langsung diracik segar khusus untuk Anda (<em>made-to-order</em>).
       </div>
+
+      <!-- KOLOM KLIK PRODUK FACEBOOK RESMI -->
+      <div id="produk-fb" class="fb-banner">
+        <div>
+          <div class="fb-banner-head">
+            <span class="fb-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+            </span>
+            <h3>Ingin Lihat Foto &amp; Video Produk Asli Willocoat?</h3>
+          </div>
+          <p>Lihat dokumentasi kemasan, proses racikan cat, contoh hasil warna nyata, dan update terbaru langsung di Halaman Facebook resmi kami.</p>
+        </div>
+        <a href="https://www.facebook.com/share/18efw3Dpdm/" target="_blank" rel="noopener" class="btn btn-fb js-fb-link" style="white-space:nowrap;">
+          Lihat Semua Produk di Halaman Facebook ↗
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       3. KALKULATOR INTERAKTIF ESTIMASI CAT & ANGGARAN
-       ======================================================================== -->
+  <!-- KATALOG 28 WARNA + KALKULATOR ESTIMASI CAT -->
   <section id="simulasi">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Simulasi Cepat</span>
-        <h2>Kalkulator Estimasi Cat &amp; Anggaran</h2>
-        <p>Hitung perkiraan kebutuhan kilogram cat, pilih kelas harga serta referensi warna, lalu kirim langsung ke WhatsApp kami.</p>
+        <span class="section-tag">28 Warna &amp; Simulasi Cepat</span>
+        <h2>Pilih Warna Dinding &amp; Hitung Estimasi Anggaran</h2>
+        <p>Pilih dari 28 warna berkategori atau tentukan warna custom bebas — pratinjau dinding dan simulasi Before &amp; After di bawah langsung berubah!</p>
       </div>
 
       <div class="calc-card">
-        <!-- Input Kalkulator -->
         <div>
           <div class="form-group">
             <label class="form-label">1. Pilih Cara Hitung</label>
@@ -1230,46 +1370,28 @@
             </select>
           </div>
 
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-label">4. Pilih Referensi Warna</label>
-            <div class="color-palette" id="colorPalette">
-              <button type="button" class="color-chip active" data-color="Putih Bersih" data-hex="#F8FAFC">
-                <span class="swatch" style="background:#F8FAFC;"></span>Putih Bersih
-              </button>
-              <button type="button" class="color-chip" data-color="Krem Hangat" data-hex="#F3E5AB">
-                <span class="swatch" style="background:#F3E5AB;"></span>Krem Hangat
-              </button>
-              <button type="button" class="color-chip" data-color="Abu Modern" data-hex="#CBD5E1">
-                <span class="swatch" style="background:#CBD5E1;"></span>Abu Modern
-              </button>
-              <button type="button" class="color-chip" data-color="Hijau Sage" data-hex="#B7C9B5">
-                <span class="swatch" style="background:#B7C9B5;"></span>Hijau Sage
-              </button>
-              <button type="button" class="color-chip" data-color="Biru Langit" data-hex="#BAE6FD">
-                <span class="swatch" style="background:#BAE6FD;"></span>Biru Langit
-              </button>
-              <button type="button" class="color-chip" data-color="Terakota" data-hex="#D97757">
-                <span class="swatch" style="background:#D97757;"></span>Terakota
-              </button>
-              <button type="button" class="color-chip" data-color="Warna Custom (Konsultasi)" data-hex="linear-gradient(135deg,#1B365D,#C88A1E,#0F766E)">
-                <span class="swatch" style="background:linear-gradient(135deg,#1B365D,#C88A1E,#0F766E);"></span>Warna Custom
-              </button>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">4. Pilih Referensi Warna (28 Warna + Custom)</label>
+            <div class="color-tabs" id="colorTabs"></div>
+            <div class="color-palette" id="colorPalette"></div>
+
+            <div class="custom-color-bar">
+              <div class="custom-color-left">
+                <input type="color" id="customColorInput" class="custom-color-input" value="#2B5C8F" aria-label="Pilih Warna Bebas Custom" />
+                <span>Pilih Warna Bebas (Custom): <strong id="customHexLabel">#2B5C8F</strong></span>
+              </div>
+              <button type="button" class="btn btn-navy btn-sm" id="btnUseCustomColor">Pakai Warna Ini</button>
             </div>
           </div>
         </div>
 
-        <!-- Output Kalkulator -->
         <div class="calc-result">
           <div>
             <h3>Ringkasan Estimasi Anda</h3>
-            <p style="font-size:0.84rem;color:rgba(255,255,255,0.78);margin-bottom:16px;">Harga final dikonfirmasi via WhatsApp sesuai formula racikan.</p>
+            <p style="font-size:0.82rem;color:rgba(255,255,255,0.78);margin-bottom:14px;">Harga final dikonfirmasi via WhatsApp sesuai formula racikan.</p>
 
-            <div class="result-preview-box">
-              <div class="result-color-box" id="resColorBox" style="background:#F8FAFC;"></div>
-              <div>
-                <div style="font-size:0.78rem;opacity:0.8;">Warna Pilihan</div>
-                <strong id="resColorName">Putih Bersih</strong>
-              </div>
+            <div class="wall-preview" id="wallPreview" style="background-color:#FFFFFF;">
+              <span class="wall-preview-badge" id="wallPreviewLabel">Putih Bersih • #FFFFFF</span>
             </div>
 
             <div style="margin-top:14px;">
@@ -1289,47 +1411,39 @@
           </div>
 
           <a href="#" id="btnSendEstimate" class="btn btn-wa btn-full">
-            💬 Kirim Estimasi Ini ke WhatsApp
+            💬 Kirim Estimasi &amp; Warna ke WhatsApp
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       4. LAYANAN UNGGULAN (UPGRADE CAT & MAKLON)
-       ======================================================================== -->
+  <!-- LAYANAN UNGGULAN -->
   <section id="layanan" class="section-soft">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Layanan Spesialis Produsen</span>
         <h2>Lebih dari Sekadar Jual Cat Tembok</h2>
-        <p>Sebagai peracik langsung, Willocoat membuka layanan khusus yang tidak tersedia di tempat lain.</p>
+        <p>Sebagai peracik langsung, Willocoat membuka layanan khusus yang tidak tersedia di toko cat biasa.</p>
       </div>
 
       <div class="services-grid">
-        <!-- Layanan 1: Upgrade Cat -->
         <div class="service-card teal-accent">
           <div>
             <span class="service-badge badge-teal">Layanan Unik • Hemat Biaya</span>
             <h3>Jasa Upgrade &amp; Modifikasi Cat Bawaan</h3>
-            <p>
-              Jangan buang cat encer atau daya tutup lemah! Kami bisa memodifikasi dan meningkatkan kualitas cat bawaan Anda agar lebih pekat, daya tutup lebih baik, atau disesuaikan warnanya.
-            </p>
+            <p>Jangan buang cat encer atau daya tutup lemah! Kami bisa memodifikasi dan meningkatkan kualitas cat bawaan Anda agar lebih pekat, daya tutup lebih baik, atau disesuaikan warnanya.</p>
           </div>
           <a href="#" class="btn btn-teal btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya ingin konsultasi *Jasa Upgrade & Modifikasi Cat* bawaan saya. Bagaimana cara dan estimasi biayanya?">
             💬 Konsultasi Upgrade Cat
           </a>
         </div>
 
-        <!-- Layanan 2: Maklon / White-Label -->
         <div class="service-card navy-accent">
           <div>
             <span class="service-badge badge-navy">Kemitraan B2B • Kapasitas 1 Ton</span>
             <h3>Kemitraan Maklon / White-Label (B2B)</h3>
-            <p>
-              Ingin punya merek cat sendiri untuk usaha Anda atau pasokan proyek kontraktor? Produksi langsung dari tangan pertama, formula sesuai permintaan, kapasitas siap hingga 1 ton/bulan.
-            </p>
+            <p>Ingin punya merek cat sendiri untuk usaha Anda atau pasokan proyek kontraktor? Produksi langsung dari tangan pertama, formula sesuai permintaan, kapasitas siap hingga 1 ton/bulan.</p>
           </div>
           <a href="#" class="btn btn-navy btn-full js-wa-link" data-wa-msg="Halo Willocoat, saya tertarik membahas *Kemitraan Maklon / White-Label* cat tembok. Bisa info skema kerja sama dan kapasitas produksinya?">
             💬 Tanya Kemitraan Maklon
@@ -1339,41 +1453,41 @@
     </div>
   </section>
 
-  <!-- ========================================================================
-       5. GALERI BEFORE & AFTER + ALUR PEMESANAN
-       ======================================================================== -->
+  <!-- GALERI BEFORE & AFTER + ALUR PEMESANAN -->
   <section id="galeri">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Bukti Kualitas Daya Tutup</span>
-        <h2>Simulasi Perbandingan Before &amp; After</h2>
-        <p>Geser garis di tengah menggunakan jari atau mouse untuk melihat perbedaan dinding kusam/belang dengan hasil cat racikan Willocoat.</p>
+        <span class="section-tag">Simulasi Daya Tutup</span>
+        <h2>Perbandingan Dinding Before &amp; After</h2>
+        <p>Geser garis di tengah menggunakan jari atau mouse. Warna sisi <strong>AFTER</strong> otomatis mengikuti warna yang Anda pilih di katalog warna di atas!</p>
       </div>
 
       <div class="ba-wrapper">
         <div class="ba-container" id="baContainer" aria-label="Slider Perbandingan Before dan After">
-          <!-- Lapisan AFTER (Rapi Cerah) -->
-          <div class="ba-layer ba-after"></div>
-
-          <!-- Lapisan BEFORE (Kusam / Belang) -->
+          <div class="ba-layer ba-after" id="baAfter"></div>
           <div class="ba-layer ba-before" id="baBefore">
             <div class="ba-before-inner" id="baBeforeInner"></div>
           </div>
-
           <span class="ba-label ba-label-before">BEFORE • Dinding Kusam &amp; Belang</span>
-          <span class="ba-label ba-label-after">AFTER • Racikan Willocoat</span>
+          <span class="ba-label ba-label-after" id="baAfterLabel">AFTER • Putih Bersih</span>
           <div class="ba-handle" id="baHandle">⇄</div>
         </div>
         <p class="ba-caption">Geser ke kiri atau kanan untuk membandingkan hasil lapisan cat.</p>
 
         <div class="disclaimer-box">
-          <strong>Disclaimer Pencahayaan:</strong> Tampilan warna pada layar HP/komputer dapat sedikit berbeda dengan hasil cat asli di dinding karena perbedaan pencahayaan dan kalibrasi layar. Video demo warna asli di bawah cahaya matahari tersedia saat konsultasi WhatsApp.
+          <div>
+            <strong>Disclaimer Pencahayaan:</strong> Tampilan warna pada layar HP/komputer dapat sedikit berbeda dengan hasil cat asli di dinding karena pencahayaan dan kalibrasi layar.
+          </div>
+          <div>
+            <a href="https://www.facebook.com/share/18efw3Dpdm/" target="_blank" rel="noopener" class="btn btn-fb btn-sm js-fb-link">
+              📘 Lihat Video &amp; Foto Produk Asli di Facebook ↗
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Alur Pemesanan 4 Langkah -->
-      <div class="section-header" style="margin-top:64px;margin-bottom:24px;">
-        <span class="section-tag">Praktis &amp; Aman</span>
+      <div class="section-header" style="margin-top:54px;margin-bottom:20px;">
+        <span class="section-tag">Praktis &amp; Terverifikasi</span>
         <h2>Alur Pemesanan 4 Langkah</h2>
       </div>
 
@@ -1402,81 +1516,104 @@
         <div class="step-card">
           <div class="step-num">4</div>
           <div>
-            <h4>Terima &amp; Bayar di Tempat</h4>
-            <p>Cek pesanan Anda saat diterima, baru lakukan pembayaran dengan tenang.</p>
+            <h4>Terima, Bayar &amp; Nota ACC</h4>
+            <p>Cek barang saat diterima, bayar di tempat/transfer, dan terima Nota Digital ACC.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       FAQ ACCORDION INTERAKTIF
-       ======================================================================== -->
-  <section id="faq" class="section-soft">
+  <!-- KOLOM TANYA JAWAB INTERAKTIF & FAQ -->
+  <section id="tanya-jawab" class="section-soft">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Pertanyaan Umum</span>
-        <h2>Yang Sering Ditanyakan Pelanggan</h2>
+        <span class="section-tag">Tanya Jawab &amp; FAQ</span>
+        <h2>Punya Pertanyaan? Tanya Langsung Produsen</h2>
+        <p>Kirim pertanyaan Anda langsung ke WhatsApp Admin Willocoat atau baca jawaban dari pertanyaan yang paling sering diajukan.</p>
       </div>
 
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button type="button" class="faq-question">
-            <span>1. Kenapa kemasan memakai plastik tahan kimia polosan?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Kami memangkas biaya ember/kaleng cetak dan biaya iklan merek pabrikan agar seluruh anggaran Anda fokus pada kualitas isi cat. Plastik tahan kimia menjaga cat tetap aman, praktis ditimbang per kilogram, dan membuat harga jauh lebih hemat.
-          </div>
+      <div class="qa-grid">
+        <!-- Form Q&A -> WA Admin -->
+        <div class="qa-box">
+          <h3>💬 Form Tanya Jawab Cepat</h3>
+          <p>Isi singkat di bawah ini, pesan akan tersusun otomatis menuju WhatsApp Admin Produksi.</p>
+          <form id="qaForm">
+            <div class="form-group">
+              <label class="form-label" for="qaNama">Nama Anda</label>
+              <input type="text" id="qaNama" class="form-input" placeholder="Contoh: Pak Budi / Ibu Sari" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qaTopik">Topik Pertanyaan</label>
+              <select id="qaTopik" class="form-select">
+                <option value="Tanya Kelas Harga & Warna">Tanya Kelas Harga &amp; Warna</option>
+                <option value="Hitung Kebutuhan Cat">Hitung Kebutuhan Cat</option>
+                <option value="Jasa Upgrade Cat Bawaan">Jasa Upgrade Cat Bawaan</option>
+                <option value="Kemitraan Maklon B2B">Kemitraan Maklon B2B</option>
+                <option value="Pertanyaan Lainnya">Pertanyaan Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qaPesan">Pertanyaan Anda</label>
+              <textarea id="qaPesan" class="form-textarea" placeholder="Tuliskan pertanyaan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-wa btn-full">💬 Kirim Pertanyaan ke WA Admin</button>
+          </form>
         </div>
 
-        <div class="faq-item">
-          <button type="button" class="faq-question">
-            <span>2. Apakah bisa beli eceran 1 kg?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Bisa. Pembelian eceran mulai 1 kg tetap kami layani menggunakan sistem <strong>batching</strong>—artinya pengerjaannya digabung dengan jadwal racikan pesanan lain agar biaya produksi tetap hemat. Untuk pesanan lebih besar, cat langsung diracik khusus (<em>made-to-order</em>).
+        <!-- 5 FAQ Accordion -->
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>1. Kenapa kemasan memakai plastik tahan kimia polosan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Kami memangkas biaya ember/kaleng cetak dan iklan merek pabrikan agar seluruh anggaran Anda fokus pada kualitas isi cat. Plastik tahan kimia menjaga cat tetap aman, praktis ditimbang per kg, dan harga jauh lebih hemat.
+            </div>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">
-            <span>3. Bagaimana cara kerja jasa upgrade cat bawaan pelanggan?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Jika Anda memiliki cat yang terlalu encer, daya tutupnya kurang bagus, atau warnanya belum sesuai, cukup konsultasikan via WhatsApp dan kirim/antarkan sampel atau stok catnya. Kami akan memodifikasi formulanya agar lebih pekat dan layak pakai kembali.
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>2. Apakah bisa beli eceran 1 kg?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Bisa. Pembelian eceran mulai 1 kg tetap dilayani menggunakan sistem <strong>batching</strong> (mengikuti jadwal racikan pesanan lain agar hemat produksi). Untuk pesanan lebih besar, cat langsung diracik khusus (<em>made-to-order</em>).
+            </div>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">
-            <span>4. Apakah benar bayar setelah barang diterima?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Benar. Untuk wilayah jangkauan antar lokal Bandar Lampung &amp; sekitarnya, kami menerapkan skema <strong>Pesan → Racik → Kirim → Bayar Setelah Diterima</strong> agar pembeli baru merasa aman dan percaya terhadap kualitas racikan kami.
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>3. Bagaimana cara kerja jasa upgrade cat bawaan pelanggan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Jika Anda memiliki cat encer, daya tutup lemah, atau warna kurang sesuai, cukup konsultasikan via WhatsApp dan kirim/antarkan stok catnya. Kami akan memodifikasi formulanya agar lebih pekat dan layak pakai kembali.
+            </div>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question">
-            <span>5. Bagaimana syarat kerja sama maklon / white-label?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Anda cukup menentukan target kelas kualitas, pilihan warna, serta volume kebutuhan. Willocoat siap memproduksi hingga kapasitas <strong>1 ton/bulan</strong> langsung dari tangan pertama untuk kebutuhan merek pribadi maupun pasokan proyek kontraktor.
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>4. Apakah benar bayar setelah barang diterima?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Benar. Untuk wilayah jangkauan antar lokal Bandar Lampung &amp; sekitarnya, kami menerapkan skema <strong>Pesan → Racik → Kirim → Bayar Setelah Diterima</strong> agar pembeli baru merasa aman.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>5. Bagaimana syarat kerja sama maklon / white-label?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Cukup tentukan target kelas kualitas, pilihan warna, serta volume kebutuhan. Willocoat siap memproduksi hingga kapasitas <strong>1 ton/bulan</strong> langsung dari tangan pertama untuk merek pribadi maupun proyek kontraktor.
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
+  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -1494,78 +1631,615 @@
         </div>
 
         <div>
-          <div class="footer-title">Media Sosial &amp; Kontak</div>
-          <p class="footer-text">Ikuti video demo racikan &amp; uji daya tutup kami:</p>
+          <div class="footer-title">Media Sosial &amp; Produk</div>
+          <p class="footer-text">Lihat produk asli &amp; video demo racikan kami:</p>
           <div class="social-links">
-            <a href="#" id="linkTikTok" target="_blank" rel="noopener" class="social-btn">TikTok</a>
-            <a href="#" id="linkFacebook" target="_blank" rel="noopener" class="social-btn">Facebook</a>
+            <a href="https://www.facebook.com/share/18efw3Dpdm/" target="_blank" rel="noopener" class="social-btn fb js-fb-link">📘 Halaman Produk Facebook ↗</a>
+            <a href="#" target="_blank" rel="noopener" class="social-btn js-tt-link">🎵 TikTok</a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        © 2026 Willocoat • Proyek PaintReach (Technopreneurship MMT)
+        <div>© 2026 Willocoat • Proyek PaintReach (Technopreneurship MMT)</div>
+        <button type="button" class="btn btn-outline-light btn-sm js-open-portal">
+          🔐 Masuk Portal Internal Tim (PaintReach)
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
+  <!-- FLOATING WHATSAPP -->
   <a href="#" class="floating-wa js-wa-link" data-wa-msg="Halo Willocoat, saya melihat website PaintReach dan ingin bertanya seputar cat tembok racikan." aria-label="Chat WhatsApp Willocoat">
-    <span>💬</span> Chat WA
+    💬 Chat WA
   </a>
 
   <!-- ========================================================================
-       JAVASCRIPT: KONFIGURASI, KALKULATOR, SLIDER BEFORE/AFTER, & FAQ
+       BAGIAN 2: PORTAL INTERNAL TIM (DIGITALISASI PENUH 3 PERAN)
+       ======================================================================== -->
+  <div id="portalOverlay" class="portal-overlay" aria-hidden="true">
+    <div class="portal-header">
+      <div class="container portal-header-inner">
+        <div>
+          <div class="portal-title">🔐 Portal Internal Tim — PaintReach Willocoat</div>
+          <div class="portal-sub">Digitalisasi Tugas: Marketing (Tim 1) • Admin &amp; Produksi (Dwiga) • Finance &amp; ACC (Tim 2)</div>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btnClosePortal">✕ Kembali ke Halaman Pembeli</button>
+      </div>
+    </div>
+
+    <div class="container portal-body">
+      <!-- GERBANG PIN -->
+      <div id="pinGate" class="pin-gate">
+        <h3>Akses Portal Internal Tim</h3>
+        <p>Masukkan PIN tim untuk membuka fitur pelacak marketing, serah terima produksi, verifikasi &amp; ACC Finance, serta ekspor laporan Excel.</p>
+        <form id="pinForm">
+          <input type="password" id="pinInput" class="form-input" placeholder="Masukkan PIN..." style="text-align:center;font-size:1.15rem;letter-spacing:0.2em;margin-bottom:12px;" required />
+          <button type="submit" class="btn btn-navy btn-full">Buka Portal Tim</button>
+        </form>
+        <span class="pin-hint">PIN Default: <strong>2026</strong> (untuk demo dosen &amp; tim)</span>
+      </div>
+
+      <!-- KONTEN UTAMA PORTAL (SETELAH LOGIN PIN) -->
+      <div id="portalContent" style="display:none;">
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab active" data-tab="tab1">1. Marketing &amp; Survei (<span class="js-name-mkt"></span>)</button>
+          <button type="button" class="portal-tab" data-tab="tab2">2. Admin &amp; Serah Terima (<span class="js-name-adm"></span>)</button>
+          <button type="button" class="portal-tab" data-tab="tab3">3. Finance, Verifikasi &amp; ACC (<span class="js-name-fin"></span>)</button>
+          <button type="button" class="portal-tab" data-tab="tab4">4. Pengaturan Cepat Tim</button>
+        </div>
+
+        <!-- ==================== TAB 1: MARKETING & SURVEI ==================== -->
+        <div id="tab1" class="tab-pane active">
+          <div class="panel-card">
+            <h3>🔗 Generator Link Pelacak &amp; QR Code Lapangan</h3>
+            <p class="panel-desc">Buat tautan khusus per kanal promosi agar setiap klik WA pembeli otomatis mencatat asal sumber trafik.</p>
+            <div class="grid-2">
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="refChannel">Pilih Anggota / Kanal Promosi</label>
+                  <select id="refChannel" class="form-select">
+                    <option value="tim1-lapangan">Tim 1 — Demo Tatap Muka / Lapangan</option>
+                    <option value="tim1-grup-fb">Tim 1 — Grup Facebook Lokal</option>
+                    <option value="tim1-tiktok">Tim 1 — Bio / Komentar TikTok</option>
+                    <option value="dwiga-wa">Dwiga — Status / Kontak WA</option>
+                    <option value="tim2-relasi">Tim 2 — Jaringan &amp; Relasi</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="generatedRefUrl">Tautan Pelacak Siap Sebar</label>
+                  <input type="text" id="generatedRefUrl" class="form-input" readonly />
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button type="button" class="btn btn-navy btn-sm" id="btnCopyRefUrl">📋 Salin Link</button>
+                  <a href="#" id="btnShareRefWA" target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 Bagikan ke WA</a>
+                </div>
+              </div>
+              <div class="qr-box">
+                <img id="qrImage" src="" alt="QR Code Aplikasi Willocoat" />
+                <div style="font-size:0.8rem;color:var(--text-muted);">Tunjukkan QR Code ini ke responden lapangan agar langsung membuka aplikasi di HP mereka.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>📝 Form Survei Uji Coba Aplikasi (30 Detik)</h3>
+            <p class="panel-desc">Diisi oleh Tim Marketing setelah responden mencoba kalkulator warna di aplikasi sebagai bukti validasi pasar.</p>
+            <form id="surveyForm">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="srvNama">Nama Responden</label>
+                  <input type="text" id="srvNama" class="form-input" placeholder="Misal: Pak Hendra" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="srvProfil">Profil Responden</label>
+                  <select id="srvProfil" class="form-select">
+                    <option value="Pemilik Rumah">Pemilik Rumah</option>
+                    <option value="Tukang Bangunan">Tukang Bangunan</option>
+                    <option value="Toko Bangunan">Toko Bangunan</option>
+                    <option value="Kontraktor">Kontraktor</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="srvKelas">Kelas / Layanan Diminati</label>
+                  <select id="srvKelas" class="form-select">
+                    <option value="Kelas Ekonomis">Kelas Ekonomis (23rb–35rb/kg)</option>
+                    <option value="Kelas Standar" selected>Kelas Standar (40rb–65rb/kg)</option>
+                    <option value="Kelas Premium">Kelas Premium (70rb–100rb/kg)</option>
+                    <option value="Jasa Upgrade Cat">Jasa Upgrade Cat</option>
+                    <option value="Kemitraan Maklon">Kemitraan Maklon B2B</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="srvRating">Rating Kemudahan Aplikasi (1–5)</label>
+                  <select id="srvRating" class="form-select">
+                    <option value="5" selected>5 — Sangat Mudah &amp; Jelas</option>
+                    <option value="4">4 — Mudah Dipakai</option>
+                    <option value="3">3 — Cukup</option>
+                    <option value="2">2 — Agak Bingung</option>
+                    <option value="1">1 — Sulit</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="srvMinat">Minat Pesan Jika Mengecat?</label>
+                  <select id="srvMinat" class="form-select">
+                    <option value="Ya, Tertarik">Ya, Tertarik</option>
+                    <option value="Mungkin Nanti">Mungkin Nanti</option>
+                    <option value="Belum">Belum</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="srvCatatan">Catatan / Masukan Singkat</label>
+                  <input type="text" id="srvCatatan" class="form-input" placeholder="Opsional: kesan/saran responden" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-teal">✓ Simpan Data Responden</button>
+            </form>
+
+            <div class="grid-3" style="margin-top:22px;">
+              <div class="kpi-box"><div class="kpi-label">Total Responden</div><div class="kpi-val" id="statSrvTotal">0</div></div>
+              <div class="kpi-box"><div class="kpi-label">Rata-Rata Rating</div><div class="kpi-val amber" id="statSrvRating">0.0 / 5</div></div>
+              <div class="kpi-box"><div class="kpi-label">Persentase Minat (Ya)</div><div class="kpi-val teal" id="statSrvMinat">0%</div></div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <button type="button" class="btn btn-navy btn-sm" id="btnExportSurveyCSV">⬇ Unduh CSV Survei (Excel)</button>
+              <button type="button" class="btn btn-wa btn-sm" id="btnSendSurveyWA">💬 Kirim Ringkasan Survei ke WA Finance</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Tanggal</th><th>Responden</th><th>Profil</th><th>Minat Layanan</th><th>Rating</th><th>Minat Beli</th><th>Catatan</th></tr>
+                </thead>
+                <tbody id="surveyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: ADMIN WA & SERAH TERIMA ==================== -->
+        <div id="tab2" class="tab-pane">
+          <div class="panel-card">
+            <h3>📦 Input Pesanan &amp; Laporan Serah Terima Barang</h3>
+            <p class="panel-desc">Diisi oleh Admin WA &amp; Produksi (<strong class="js-name-adm"></strong>) setelah cat selesai diracik dan diserahkan ke pembeli, lalu dikirim ke Finance untuk diverifikasi &amp; ACC.</p>
+            <form id="orderForm">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="ordId">ID Transaksi (Otomatis)</label>
+                  <input type="text" id="ordId" class="form-input" readonly />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordTanggal">Tanggal Serah Terima</label>
+                  <input type="date" id="ordTanggal" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordSumber">Sumber / Ref Pembeli</label>
+                  <input type="text" id="ordSumber" class="form-input" placeholder="Misal: tim1-grup-fb / WA" value="tim1-lapangan" required />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="ordPembeli">Nama Pembeli</label>
+                  <input type="text" id="ordPembeli" class="form-input" placeholder="Nama lengkap pembeli / tukang" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordAlamat">Area / Alamat Pengiriman</label>
+                  <input type="text" id="ordAlamat" class="form-input" placeholder="Contoh: Kemiling / Kedaton, Bandar Lampung" required />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="ordKelas">Jenis Layanan / Kelas</label>
+                  <select id="ordKelas" class="form-select">
+                    <option value="Kelas Ekonomis">Kelas Ekonomis</option>
+                    <option value="Kelas Standar" selected>Kelas Standar (Favorit)</option>
+                    <option value="Kelas Premium">Kelas Premium / Khusus</option>
+                    <option value="Jasa Upgrade Cat">Jasa Upgrade Cat</option>
+                    <option value="Kemitraan Maklon">Kemitraan Maklon B2B</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordWarna">Warna Racikan</label>
+                  <input type="text" id="ordWarna" class="form-input" placeholder="Contoh: Putih Bersih / Krem Gading" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordKg">Jumlah (kg)</label>
+                  <input type="number" id="ordKg" class="form-input" min="1" step="0.5" value="5" required />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="ordNilai">Total Nilai Bayar (Rp)</label>
+                  <input type="number" id="ordNilai" class="form-input" min="1000" step="1000" placeholder="Contoh: 225000" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordMetode">Metode Pembayaran</label>
+                  <select id="ordMetode" class="form-select">
+                    <option value="Tunai (Bayar di Tempat / COD)">Tunai (Bayar di Tempat / COD)</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ordStatusBarang">Status Penyerahan Barang</label>
+                  <input type="text" id="ordStatusBarang" class="form-input" value="Sudah Diserahkan ke Pembeli" readonly />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ordBukti">Catatan Bukti Serah Terima</label>
+                <input type="text" id="ordBukti" class="form-input" placeholder="Misal: Diterima langsung oleh Pak Budi + foto serah terima tersimpan di WA" required />
+              </div>
+
+              <button type="submit" class="btn btn-wa">💬 Simpan &amp; Kirim Tiket Verifikasi ke Finance (WA)</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>📋 Riwayat Serah Terima Diinput</h3>
+            <p class="panel-desc">Anda dapat menyalin Magic Link verifikasi atau membuka langsung di Tab Finance untuk simulasi demo 1 HP di depan dosen.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID &amp; Tanggal</th><th>Pembeli</th><th>Detail Cat</th><th>Nilai Bayar</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="adminOrderTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: FINANCE, VERIFIKASI & ACC ==================== -->
+        <div id="tab3" class="tab-pane">
+          <!-- Kotak Tiket Masuk dari Magic Link ?verifikasi=... -->
+          <div id="incomingTicketBox" class="ticket-alert">
+            <h3 style="color:var(--teal);margin-bottom:8px;">🔔 Tiket Verifikasi Serah Terima Masuk!</h3>
+            <div id="incomingTicketDetail" style="font-size:0.9rem;margin-bottom:14px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-teal" id="btnAccIncoming">✓ Verifikasi Serah Terima &amp; ACC Nilai Bayar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDismissIncoming">Tutup Notifikasi</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>📊 Dashboard Keuangan &amp; Evaluasi BEP Otomatis</h3>
+            <p class="panel-desc">Hanya menghitung transaksi yang sudah <strong>Ter-ACC (Lunas)</strong> oleh Tim Finance (<strong class="js-name-fin"></strong>). Acuan margin bersih 20% &amp; BEP Digital Rp500.000/bulan (±12 kg).</p>
+
+            <div class="grid-4">
+              <div class="kpi-box"><div class="kpi-label">Transaksi Ter-ACC</div><div class="kpi-val" id="finCount">0</div></div>
+              <div class="kpi-box"><div class="kpi-label">Total Volume (kg)</div><div class="kpi-val" id="finKg">0 kg</div></div>
+              <div class="kpi-box"><div class="kpi-label">Omzet Ter-ACC</div><div class="kpi-val teal" id="finOmzet">Rp0</div></div>
+              <div class="kpi-box"><div class="kpi-label">Est. Laba Bersih (20%)</div><div class="kpi-val amber" id="finLaba">Rp0</div></div>
+            </div>
+
+            <div class="bep-box">
+              <div class="bep-head">
+                <span>Progres Target BEP Digital (Rp500.000 / bulan)</span>
+                <span id="bepPercentLabel">0% (Rp0 / Rp500.000)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="bepProgressFill"></div></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <button type="button" class="btn btn-navy btn-sm" id="btnExportFinanceCSV">⬇ Unduh Laporan Keuangan CSV (Excel)</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>✅ Daftar Verifikasi Penyerahan &amp; ACC Nilai Bayar</h3>
+            <p class="panel-desc">Klik tombol ACC untuk mengesahkan nilai pembayaran dan menerbitkan Nota Pembayaran Digital resmi.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID &amp; Tanggal</th><th>Pembeli &amp; Area</th><th>Pesanan &amp; Sumber</th><th>Nilai &amp; Metode</th><th>Status</th><th>Aksi Verifikasi / Nota</th></tr>
+                </thead>
+                <tbody id="financeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: PENGATURAN CEPAT TIM ==================== -->
+        <div id="tab4" class="tab-pane">
+          <div class="panel-card">
+            <h3>⚙️ Pengaturan Cepat Nomor WA, Nama Tim &amp; Tautan</h3>
+            <p class="panel-desc">Perubahan disimpan langsung di browser perangkat ini (<em>localStorage</em>) sehingga teman tim bisa langsung mengetes tanpa mengedit kode HTML. Untuk permanen di semua HP, perbarui juga blok <code>const KONFIG</code> di file <code>index.html</code>.</p>
+            <form id="settingsForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="setWaAdmin">Nomor WA Admin / Produksi (format 628xxx)</label>
+                  <input type="text" id="setWaAdmin" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setWaFinance">Nomor WA Tim Finance (format 628xxx)</label>
+                  <input type="text" id="setWaFinance" class="form-input" required />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="setNameMkt">Nama Tim 1 (Marketing)</label>
+                  <input type="text" id="setNameMkt" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setNameAdm">Nama Admin &amp; Produksi</label>
+                  <input type="text" id="setNameAdm" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setNameFin">Nama Tim 2 (Finance &amp; ACC)</label>
+                  <input type="text" id="setNameFin" class="form-input" required />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="setLinkFB">Link Halaman Facebook Produk</label>
+                  <input type="url" id="setLinkFB" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setLinkTT">Link TikTok</label>
+                  <input type="url" id="setLinkTT" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setPin">PIN Portal Tim</label>
+                  <input type="text" id="setPin" class="form-input" required />
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="submit" class="btn btn-teal">💾 Simpan Pengaturan</button>
+                <button type="button" class="btn btn-amber" id="btnLoadSample">✨ Muat 1 Data Contoh (Demo Dosen)</button>
+                <button type="button" class="btn btn-outline" id="btnResetConfig">↺ Reset ke Default KONFIG</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NOTA / KWITANSI DIGITAL TER-ACC -->
+  <div id="notaModal" class="nota-modal" aria-hidden="true">
+    <div id="notaSheet" class="nota-sheet">
+      <div class="nota-head">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:800;color:var(--navy);">WILLOCOAT</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">UKM Willocoat Beringin • Kemiling, Bandar Lampung</div>
+          <div style="font-size:0.76rem;color:var(--steel);font-weight:600;">Nota Pembayaran &amp; Verifikasi Serah Terima</div>
+        </div>
+        <span class="nota-stamp">LUNAS &amp; TERVERIFIKASI ACC</span>
+      </div>
+
+      <div id="notaBody"></div>
+
+      <div class="nota-actions no-print">
+        <button type="button" class="btn btn-navy btn-sm" id="btnPrintNota">🖨 Cetak / Simpan PDF</button>
+        <a href="#" id="btnShareNotaWA" target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 Kirim Info Nota ke WA</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseNota">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LENGKAP
        ======================================================================== -->
   <script>
     // ========================================================================
-    // KONFIGURASI MUDAH DIEDIT — GANTI NOMOR WA & LINK SOSMED DI SINI SAJA
+    // KONFIGURASI MUDAH DIEDIT — TEMAN TIM CUKUP GANTI NOMOR HP DI SINI
     // ========================================================================
     const KONFIG = {
-      nomorWA: "6285100581530", // Nomor WhatsApp Willocoat: +62 851-0058-1530 (awali 62, tanpa tanda + atau 0)
+      nomorWA_Admin: "6285100581530",   // Ganti nomor WA Dwiga / Admin WA & Produksi (format 628xxx tanpa + atau 0)
+      nomorWA_Finance: "6281234567891", // Ganti nomor WA Tim Finance penerima tiket verifikasi & ACC
+      linkFacebook: "https://www.facebook.com/share/18efw3Dpdm/", // Halaman Facebook Produk Willocoat
       linkTikTok: "https://www.facebook.com/share/1Hg2tZUfPu/",
-      linkFacebook: "https://www.facebook.com/share/18efw3Dpdm/"
+      pinPortalTim: "2026",
+      namaTim: {
+        marketing: "Ni Kadek Dwi Ayundari",
+        admin: "Dwiga Agus Nugroho",
+        finance: "M. Afsori"
+      }
     };
 
-    // Fungsi pembantu pembuat tautan WhatsApp dinamis
-    function buatLinkWA(pesan) {
-      return `https://wa.me/${KONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
+    // ========================================================================
+    // DATA 28 WARNA BERKATEGORI
+    // ========================================================================
+    const DAFTAR_WARNA = [
+      // Putih & Netral (5)
+      { nama: "Putih Bersih", hex: "#FFFFFF", kat: "Putih & Netral" },
+      { nama: "Putih Gading", hex: "#FAF6EE", kat: "Putih & Netral" },
+      { nama: "Putih Mutiara", hex: "#F1F5F9", kat: "Putih & Netral" },
+      { nama: "Putih Kapas", hex: "#FDFBF7", kat: "Putih & Netral" },
+      { nama: "Putih Salju", hex: "#F8FAFC", kat: "Putih & Netral" },
+      // Krem & Earth Tone (5)
+      { nama: "Krem Hangat", hex: "#F3E5AB", kat: "Krem & Earth Tone" },
+      { nama: "Krem Pasir", hex: "#E6D5B8", kat: "Krem & Earth Tone" },
+      { nama: "Moka Lembut", hex: "#C8B094", kat: "Krem & Earth Tone" },
+      { nama: "Kopi Susu", hex: "#B08D6A", kat: "Krem & Earth Tone" },
+      { nama: "Cokelat Tanah", hex: "#8D6E63", kat: "Krem & Earth Tone" },
+      // Abu Minimalis (5)
+      { nama: "Abu Muda", hex: "#E2E8F0", kat: "Abu Minimalis" },
+      { nama: "Abu Modern", hex: "#CBD5E1", kat: "Abu Minimalis" },
+      { nama: "Abu Semen", hex: "#94A3B8", kat: "Abu Minimalis" },
+      { nama: "Abu Granit", hex: "#64748B", kat: "Abu Minimalis" },
+      { nama: "Abu Arang", hex: "#334155", kat: "Abu Minimalis" },
+      // Hijau Alam (5)
+      { nama: "Hijau Mint", hex: "#D1FAE5", kat: "Hijau Alam" },
+      { nama: "Hijau Sage", hex: "#B7C9B5", kat: "Hijau Alam" },
+      { nama: "Hijau Pandan", hex: "#86EFAC", kat: "Hijau Alam" },
+      { nama: "Hijau Zaitun", hex: "#849B74", kat: "Hijau Alam" },
+      { nama: "Hijau Hutan", hex: "#1E5631", kat: "Hijau Alam" },
+      // Biru Sejuk (4)
+      { nama: "Biru Langit", hex: "#BAE6FD", kat: "Biru Sejuk" },
+      { nama: "Biru Laut", hex: "#38BDF8", kat: "Biru Sejuk" },
+      { nama: "Biru Denim", hex: "#4A6FA5", kat: "Biru Sejuk" },
+      { nama: "Biru Navy", hex: "#1B365D", kat: "Biru Sejuk" },
+      // Aksen Hangat (4)
+      { nama: "Kuning Mentega", hex: "#FDE68A", kat: "Aksen Hangat" },
+      { nama: "Persik Lembut", hex: "#FDBA74", kat: "Aksen Hangat" },
+      { nama: "Terakota", hex: "#D97757", kat: "Aksen Hangat" },
+      { nama: "Merah Bata", hex: "#B4533C", kat: "Aksen Hangat" }
+    ];
+
+    const STORAGE_KEYS = {
+      config: "paintreach_config_v1",
+      surveys: "paintreach_surveys_v1",
+      orders: "paintreach_orders_v1"
+    };
+
+    // ========================================================================
+    // HELPER: KONFIGURASI AKTIF, TOAST, CLIPBOARD, RUPIAH, WA, CSV
+    // ========================================================================
+    function getActiveConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.config);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...KONFIG,
+            ...parsed,
+            namaTim: { ...KONFIG.namaTim, ...(parsed.namaTim || {}) }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(KONFIG));
     }
 
-    // Format angka ke Rupiah (Rp)
-    function formatRupiah(angka) {
-      return "Rp" + angka.toLocaleString("id-ID");
+    let activeCfg = getActiveConfig();
+    let currentRef = "";
+    let portalUnlocked = false;
+    let incomingTicketData = null;
+
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (type ? " " + type : "");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-      // 1. Pasang semua tautan WhatsApp & Media Sosial dari KONFIG
-      document.querySelectorAll(".js-wa-link").forEach(function (el) {
-        const pesan = el.getAttribute("data-wa-msg") || "Halo Willocoat, saya ingin konsultasi cat tembok.";
-        el.setAttribute("href", buatLinkWA(pesan));
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Berhasil disalin ke clipboard!", "success");
+      } catch (e) {
+        showToast("Gagal menyalin, silakan salin manual.", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatRupiah(num) {
+      return "Rp" + (Number(num) || 0).toLocaleString("id-ID");
+    }
+
+    function getSourceTag() {
+      return currentRef ? `\n\n[Sumber: ${currentRef}]` : "";
+    }
+
+    function buildWALink(phone, message) {
+      const cleanPhone = String(phone || "").replace(/[^0-9]/g, "");
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    function getBaseURL() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    function encodeTicket(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+    }
+
+    function decodeTicket(str) {
+      return JSON.parse(decodeURIComponent(escape(atob(str))));
+    }
+
+    function loadList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "[]"); }
+      catch (e) { return []; }
+    }
+
+    function saveList(key, arr) {
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    function downloadCSV(filename, headers, rows) {
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = [headers.map(esc).join(","), ...rows.map(r => r.map(esc).join(","))].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`File ${filename} berhasil diunduh.`, "success");
+    }
+
+    function refreshDynamicLinks() {
+      activeCfg = getActiveConfig();
+      document.querySelectorAll(".js-wa-link").forEach(el => {
+        const baseMsg = el.getAttribute("data-wa-msg") || "Halo Willocoat, saya ingin konsultasi cat tembok.";
+        el.setAttribute("href", buildWALink(activeCfg.nomorWA_Admin, baseMsg + getSourceTag()));
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener");
       });
+      document.querySelectorAll(".js-fb-link").forEach(el => {
+        el.setAttribute("href", activeCfg.linkFacebook);
+      });
+      document.querySelectorAll(".js-tt-link").forEach(el => {
+        el.setAttribute("href", activeCfg.linkTikTok);
+      });
+      document.querySelectorAll(".js-name-mkt").forEach(el => el.textContent = activeCfg.namaTim.marketing);
+      document.querySelectorAll(".js-name-adm").forEach(el => el.textContent = activeCfg.namaTim.admin);
+      document.querySelectorAll(".js-name-fin").forEach(el => el.textContent = activeCfg.namaTim.finance);
+    }
 
-      const elTikTok = document.getElementById("linkTikTok");
-      const elFacebook = document.getElementById("linkFacebook");
-      if (elTikTok) elTikTok.setAttribute("href", KONFIG.linkTikTok);
-      if (elFacebook) elFacebook.setAttribute("href", KONFIG.linkFacebook);
+    // ========================================================================
+    // INISIALISASI UTAMA
+    // ========================================================================
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. Deteksi parameter ?ref=... dan ?verifikasi=...
+      const params = new URLSearchParams(window.location.search);
+      const refParam = params.get("ref");
+      if (refParam) {
+        currentRef = refParam.trim();
+        sessionStorage.setItem("paintreach_ref", currentRef);
+      } else {
+        currentRef = sessionStorage.getItem("paintreach_ref") || "";
+      }
 
-      // 2. Menu Hamburger Mobile
+      if (currentRef) {
+        const banner = document.getElementById("refBanner");
+        banner.textContent = `Anda mengunjungi Willocoat melalui rujukan: ${currentRef}`;
+        banner.classList.add("active");
+      }
+
+      refreshDynamicLinks();
+
+      // 2. Hamburger Menu
       const navToggle = document.getElementById("navToggle");
       const mobileMenu = document.getElementById("mobileMenu");
-      navToggle.addEventListener("click", function () {
-        const isOpen = mobileMenu.classList.toggle("open");
-        navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(open));
       });
-      mobileMenu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
+      mobileMenu.querySelectorAll("a, button").forEach(item => {
+        item.addEventListener("click", () => {
           mobileMenu.classList.remove("open");
           navToggle.setAttribute("aria-expanded", "false");
         });
       });
 
-      // 3. Kalkulator Estimasi Cat & Anggaran
+      // 3. Katalog 28 Warna + Kalkulator Real-Time
       const dataKelas = {
         ekonomis: { nama: "Kelas Ekonomis", min: 23000, max: 35000 },
         standar: { nama: "Kelas Standar (Favorit)", min: 40000, max: 65000 },
@@ -1573,7 +2247,71 @@
       };
 
       let modeHitung = "kg";
-      let warnaAktif = "Putih Bersih";
+      let warnaAktif = { nama: "Putih Bersih", hex: "#FFFFFF", isCustom: false };
+      let activeColorCat = "Semua";
+
+      const categories = ["Semua", "Putih & Netral", "Krem & Earth Tone", "Abu Minimalis", "Hijau Alam", "Biru Sejuk", "Aksen Hangat"];
+      const colorTabsEl = document.getElementById("colorTabs");
+      const colorPaletteEl = document.getElementById("colorPalette");
+      const wallPreview = document.getElementById("wallPreview");
+      const wallPreviewLabel = document.getElementById("wallPreviewLabel");
+      const baAfter = document.getElementById("baAfter");
+      const baAfterLabel = document.getElementById("baAfterLabel");
+      const customColorInput = document.getElementById("customColorInput");
+      const customHexLabel = document.getElementById("customHexLabel");
+
+      function applySelectedColor() {
+        wallPreview.style.backgroundColor = warnaAktif.hex;
+        wallPreviewLabel.textContent = `${warnaAktif.nama} • ${warnaAktif.hex.toUpperCase()}`;
+        baAfter.style.backgroundColor = warnaAktif.hex;
+        baAfterLabel.textContent = `AFTER • ${warnaAktif.nama}`;
+        hitungEstimasi();
+      }
+
+      function renderColorTabs() {
+        colorTabsEl.innerHTML = "";
+        categories.forEach(cat => {
+          const count = cat === "Semua" ? DAFTAR_WARNA.length : DAFTAR_WARNA.filter(w => w.kat === cat).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "color-tab" + (cat === activeColorCat ? " active" : "");
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener("click", () => {
+            activeColorCat = cat;
+            renderColorTabs();
+            renderColorPalette();
+          });
+          colorTabsEl.appendChild(btn);
+        });
+      }
+
+      function renderColorPalette() {
+        colorPaletteEl.innerHTML = "";
+        const list = activeColorCat === "Semua" ? DAFTAR_WARNA : DAFTAR_WARNA.filter(w => w.kat === activeColorCat);
+        list.forEach(w => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "color-chip" + (!warnaAktif.isCustom && warnaAktif.nama === w.nama ? " active" : "");
+          btn.innerHTML = `<span class="swatch" style="background:${w.hex};"></span><span>${w.nama}</span>`;
+          btn.addEventListener("click", () => {
+            warnaAktif = { nama: w.nama, hex: w.hex, isCustom: false };
+            renderColorPalette();
+            applySelectedColor();
+          });
+          colorPaletteEl.appendChild(btn);
+        });
+      }
+
+      customColorInput.addEventListener("input", () => {
+        customHexLabel.textContent = customColorInput.value.toUpperCase();
+      });
+      document.getElementById("btnUseCustomColor").addEventListener("click", () => {
+        const hex = customColorInput.value.toUpperCase();
+        warnaAktif = { nama: `Warna Custom (${hex})`, hex: hex, isCustom: true };
+        renderColorPalette();
+        applySelectedColor();
+        showToast(`Warna custom ${hex} diterapkan!`, "success");
+      });
 
       const modeKgBtn = document.getElementById("modeKg");
       const modeAreaBtn = document.getElementById("modeArea");
@@ -1581,8 +2319,6 @@
       const inputHint = document.getElementById("inputHint");
       const calcInput = document.getElementById("calcInput");
       const calcTier = document.getElementById("calcTier");
-      const resColorBox = document.getElementById("resColorBox");
-      const resColorName = document.getElementById("resColorName");
       const resTierName = document.getElementById("resTierName");
       const resKg = document.getElementById("resKg");
       const resPrice = document.getElementById("resPrice");
@@ -1591,30 +2327,25 @@
       function hitungEstimasi() {
         const nilai = Math.max(1, parseFloat(calcInput.value) || 1);
         const kelas = dataKelas[calcTier.value];
-        // Asumsi praktis: 1 kg cat untuk ±4 m² (2 lapis)
-        const butuhKg = modeHitung === "kg" ? Math.ceil(nilai) : Math.ceil(nilai / 4);
+        const butuhKg = modeHitung === "kg" ? Math.ceil(nilai) : Math.ceil(nilai / 8);
         const totalMin = butuhKg * kelas.min;
         const totalMax = butuhKg * kelas.max;
         const teksHarga = `${formatRupiah(totalMin)} – ${formatRupiah(totalMax)}`;
 
         resTierName.textContent = kelas.nama;
-        resKg.textContent = modeHitung === "area"
-          ? `${butuhKg} kg (untuk ±${nilai} m²)`
-          : `${butuhKg} kg`;
+        resKg.textContent = modeHitung === "area" ? `${butuhKg} kg (untuk ±${nilai} m²)` : `${butuhKg} kg`;
         resPrice.textContent = teksHarga;
 
-        const detailInput = modeHitung === "area"
-          ? `Luas dinding ${nilai} m² (estimasi ${butuhKg} kg)`
-          : `Jumlah ${butuhKg} kg`;
-
-        const pesanWA = `Halo Willocoat, saya sudah mencoba simulasi di website:\n- Kebutuhan: ${detailInput}\n- Pilihan Kelas: ${kelas.nama}\n- Referensi Warna: ${warnaAktif}\n- Estimasi Anggaran: ${teksHarga}\n\nMohon bantu konsultasi dan jadwal raciknya ya.`;
-        btnSendEstimate.setAttribute("href", buatLinkWA(pesanWA));
+        const detailInput = modeHitung === "area" ? `Luas dinding ${nilai} m² (estimasi ${butuhKg} kg)` : `Jumlah ${butuhKg} kg`;
+        const infoWarna = warnaAktif.isCustom ? `${warnaAktif.nama}` : `${warnaAktif.nama} (${warnaAktif.hex})`;
+        const pesanWA = `Halo Willocoat, saya sudah mencoba simulasi di website:\n- Kebutuhan: ${detailInput}\n- Pilihan Kelas: ${kelas.nama}\n- Referensi Warna: ${infoWarna}\n- Estimasi Anggaran: ${teksHarga}\n\nMohon bantu konsultasi dan jadwal raciknya ya.${getSourceTag()}`;
+        btnSendEstimate.setAttribute("href", buildWALink(activeCfg.nomorWA_Admin, pesanWA));
         btnSendEstimate.setAttribute("target", "_blank");
         btnSendEstimate.setAttribute("rel", "noopener");
       }
 
-      [modeKgBtn, modeAreaBtn].forEach(function (btn) {
-        btn.addEventListener("click", function () {
+      [modeKgBtn, modeAreaBtn].forEach(btn => {
+        btn.addEventListener("click", () => {
           modeHitung = btn.getAttribute("data-mode");
           modeKgBtn.classList.toggle("active", modeHitung === "kg");
           modeAreaBtn.classList.toggle("active", modeHitung === "area");
@@ -1624,7 +2355,7 @@
             calcInput.value = 5;
           } else {
             inputLabel.textContent = "2. Masukkan Luas Dinding (m²)";
-            inputHint.textContent = "Asumsi praktis 1 kg cat untuk ±4 m² (2 lapis pengecatan).";
+            inputHint.textContent = "Asumsi praktis 1 kg cat untuk ±8 m² (2 lapis pengecatan).";
             calcInput.value = 20;
           }
           hitungEstimasi();
@@ -1634,21 +2365,11 @@
       calcInput.addEventListener("input", hitungEstimasi);
       calcTier.addEventListener("change", hitungEstimasi);
 
-      document.querySelectorAll(".color-chip").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          document.querySelectorAll(".color-chip").forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-          warnaAktif = chip.getAttribute("data-color");
-          const hex = chip.getAttribute("data-hex");
-          resColorName.textContent = warnaAktif;
-          resColorBox.style.background = hex;
-          hitungEstimasi();
-        });
-      });
+      renderColorTabs();
+      renderColorPalette();
+      applySelectedColor();
 
-      hitungEstimasi();
-
-      // 4. Slider Interaktif Before & After (Mouse & Touch)
+      // 4. Slider Interaktif Before & After
       const baContainer = document.getElementById("baContainer");
       const baBefore = document.getElementById("baBefore");
       const baBeforeInner = document.getElementById("baBeforeInner");
@@ -1658,48 +2379,496 @@
       function sinkronLebarBefore() {
         baBeforeInner.style.width = baContainer.offsetWidth + "px";
       }
-
       function perbaruiSlider(clientX) {
         const rect = baContainer.getBoundingClientRect();
-        let posisi = ((clientX - rect.left) / rect.width) * 100;
-        posisi = Math.max(5, Math.min(95, posisi));
-        baBefore.style.width = posisi + "%";
-        baHandle.style.left = posisi + "%";
+        let pos = ((clientX - rect.left) / rect.width) * 100;
+        pos = Math.max(5, Math.min(95, pos));
+        baBefore.style.width = pos + "%";
+        baHandle.style.left = pos + "%";
       }
 
-      baContainer.addEventListener("mousedown", function (e) {
-        sedangGeser = true;
-        perbaruiSlider(e.clientX);
-      });
-      window.addEventListener("mousemove", function (e) {
-        if (sedangGeser) perbaruiSlider(e.clientX);
-      });
-      window.addEventListener("mouseup", function () {
-        sedangGeser = false;
-      });
-
-      baContainer.addEventListener("touchstart", function (e) {
-        sedangGeser = true;
-        if (e.touches[0]) perbaruiSlider(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener("touchmove", function (e) {
-        if (sedangGeser && e.touches[0]) perbaruiSlider(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener("touchend", function () {
-        sedangGeser = false;
-      });
-
+      baContainer.addEventListener("mousedown", e => { sedangGeser = true; perbaruiSlider(e.clientX); });
+      window.addEventListener("mousemove", e => { if (sedangGeser) perbaruiSlider(e.clientX); });
+      window.addEventListener("mouseup", () => { sedangGeser = false; });
+      baContainer.addEventListener("touchstart", e => { sedangGeser = true; if (e.touches[0]) perbaruiSlider(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener("touchmove", e => { if (sedangGeser && e.touches[0]) perbaruiSlider(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener("touchend", () => { sedangGeser = false; });
       window.addEventListener("resize", sinkronLebarBefore);
       sinkronLebarBefore();
 
-      // 5. FAQ Accordion
-      document.querySelectorAll(".faq-question").forEach(function (btn) {
-        btn.addEventListener("click", function () {
+      // 5. Form Tanya Jawab -> WA Admin & FAQ Accordion
+      document.getElementById("qaForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nama = document.getElementById("qaNama").value.trim();
+        const topik = document.getElementById("qaTopik").value;
+        const pesan = document.getElementById("qaPesan").value.trim();
+        const waMsg = `Halo Willocoat, saya *${nama}* ingin bertanya:\n- Topik: ${topik}\n- Pertanyaan: ${pesan}${getSourceTag()}`;
+        window.open(buildWALink(activeCfg.nomorWA_Admin, waMsg), "_blank", "noopener");
+      });
+
+      document.querySelectorAll(".faq-question").forEach(btn => {
+        btn.addEventListener("click", () => {
           const item = btn.parentElement;
-          const sedangBuka = item.classList.contains("open");
+          const isOpen = item.classList.contains("open");
           document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
-          if (!sedangBuka) item.classList.add("open");
+          if (!isOpen) item.classList.add("open");
         });
+      });
+
+      // ======================================================================
+      // BAGIAN 2: PORTAL INTERNAL TIM
+      // ======================================================================
+      const portalOverlay = document.getElementById("portalOverlay");
+      const pinGate = document.getElementById("pinGate");
+      const portalContent = document.getElementById("portalContent");
+      const pinInput = document.getElementById("pinInput");
+
+      function openPortal(targetTab = "tab1") {
+        portalOverlay.classList.add("open");
+        portalOverlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (portalUnlocked) {
+          pinGate.style.display = "none";
+          portalContent.style.display = "block";
+          switchPortalTab(targetTab);
+        } else {
+          pinGate.style.display = "block";
+          portalContent.style.display = "none";
+          pinInput.value = "";
+          setTimeout(() => pinInput.focus(), 100);
+        }
+      }
+
+      function closePortal() {
+        portalOverlay.classList.remove("open");
+        portalOverlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function switchPortalTab(tabId) {
+        document.querySelectorAll(".portal-tab").forEach(t => t.classList.toggle("active", t.getAttribute("data-tab") === tabId));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === tabId));
+        if (tabId === "tab1") { updateRefGenerator(); renderSurveys(); }
+        if (tabId === "tab2") { prepareOrderForm(); renderAdminOrders(); }
+        if (tabId === "tab3") { renderFinanceDashboard(); }
+        if (tabId === "tab4") { loadSettingsForm(); }
+      }
+
+      document.querySelectorAll(".js-open-portal").forEach(btn => {
+        btn.addEventListener("click", () => openPortal("tab1"));
+      });
+      document.getElementById("btnClosePortal").addEventListener("click", closePortal);
+
+      document.getElementById("pinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (pinInput.value.trim() === activeCfg.pinPortalTim) {
+          portalUnlocked = true;
+          pinGate.style.display = "none";
+          portalContent.style.display = "block";
+          switchPortalTab(incomingTicketData ? "tab3" : "tab1");
+          showToast("Selamat datang di Portal Internal Tim!", "success");
+        } else {
+          showToast("PIN salah! Coba masukkan PIN default: " + activeCfg.pinPortalTim, "error");
+        }
+      });
+
+      document.querySelectorAll(".portal-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchPortalTab(btn.getAttribute("data-tab")));
+      });
+
+      // --- TAB 1: MARKETING, LINK PELACAK, QR & SURVEI ---
+      const refChannel = document.getElementById("refChannel");
+      const generatedRefUrl = document.getElementById("generatedRefUrl");
+      const qrImage = document.getElementById("qrImage");
+      const btnShareRefWA = document.getElementById("btnShareRefWA");
+
+      function updateRefGenerator() {
+        const url = `${getBaseURL()}?ref=${encodeURIComponent(refChannel.value)}`;
+        generatedRefUrl.value = url;
+        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+        const shareText = `Halo! Sedang cari cat tembok hemat langsung dari produsen di Bandar Lampung? Coba simulasi 28 warna & hitung estimasi harga Willocoat (bisa bayar saat barang sampai) di sini:\n${url}`;
+        btnShareRefWA.setAttribute("href", `https://wa.me/?text=${encodeURIComponent(shareText)}`);
+      }
+      refChannel.addEventListener("change", updateRefGenerator);
+      document.getElementById("btnCopyRefUrl").addEventListener("click", () => copyText(generatedRefUrl.value));
+
+      function renderSurveys() {
+        const list = loadList(STORAGE_KEYS.surveys);
+        const total = list.length;
+        const avgRating = total ? (list.reduce((s, x) => s + Number(x.rating), 0) / total).toFixed(1) : "0.0";
+        const minatYa = total ? Math.round((list.filter(x => x.minat === "Ya, Tertarik").length / total) * 100) : 0;
+
+        document.getElementById("statSrvTotal").textContent = total;
+        document.getElementById("statSrvRating").textContent = `${avgRating} / 5`;
+        document.getElementById("statSrvMinat").textContent = `${minatYa}%`;
+
+        const tbody = document.getElementById("surveyTableBody");
+        if (!total) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Belum ada data survei responden.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map(s => `
+          <tr>
+            <td>${s.tanggal}</td>
+            <td><strong>${s.nama}</strong></td>
+            <td>${s.profil}</td>
+            <td>${s.kelas}</td>
+            <td>★ ${s.rating}/5</td>
+            <td>${s.minat}</td>
+            <td>${s.catatan || "-"}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("surveyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const list = loadList(STORAGE_KEYS.surveys);
+        list.unshift({
+          tanggal: new Date().toISOString().slice(0, 10),
+          nama: document.getElementById("srvNama").value.trim(),
+          profil: document.getElementById("srvProfil").value,
+          kelas: document.getElementById("srvKelas").value,
+          rating: Number(document.getElementById("srvRating").value),
+          minat: document.getElementById("srvMinat").value,
+          catatan: document.getElementById("srvCatatan").value.trim()
+        });
+        saveList(STORAGE_KEYS.surveys, list);
+        this.reset();
+        renderSurveys();
+        showToast("Data survei responden berhasil disimpan!", "success");
+      });
+
+      document.getElementById("btnExportSurveyCSV").addEventListener("click", () => {
+        const list = loadList(STORAGE_KEYS.surveys);
+        if (!list.length) return showToast("Belum ada data survei untuk diunduh.", "error");
+        downloadCSV(
+          "Laporan_Survei_PaintReach_Willocoat.csv",
+          ["Tanggal", "Nama Responden", "Profil", "Layanan Diminati", "Rating (1-5)", "Minat Pesan", "Catatan"],
+          list.map(s => [s.tanggal, s.nama, s.profil, s.kelas, s.rating, s.minat, s.catatan])
+        );
+      });
+
+      document.getElementById("btnSendSurveyWA").addEventListener("click", () => {
+        const list = loadList(STORAGE_KEYS.surveys);
+        const total = list.length;
+        const avg = total ? (list.reduce((s, x) => s + Number(x.rating), 0) / total).toFixed(1) : "0.0";
+        const ya = list.filter(x => x.minat === "Ya, Tertarik").length;
+        const msg = `Halo Tim Finance (${activeCfg.namaTim.finance}), berikut ringkasan Survei Uji Coba Lapangan PaintReach oleh ${activeCfg.namaTim.marketing}:\n- Total Responden: ${total} orang\n- Rata-rata Rating Aplikasi: ${avg} / 5\n- Tertarik Memesan: ${ya} orang (${total ? Math.round((ya / total) * 100) : 0}%)`;
+        window.open(buildWALink(activeCfg.nomorWA_Finance, msg), "_blank", "noopener");
+      });
+
+      // --- TAB 2: ADMIN WA, PRODUKSI & SERAH TERIMA ---
+      function generateOrderId() {
+        const now = new Date();
+        const yy = String(now.getFullYear()).slice(-2);
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const count = loadList(STORAGE_KEYS.orders).length + 1;
+        return `WC-${yy}${mm}-${String(count).padStart(3, "0")}`;
+      }
+
+      function prepareOrderForm() {
+        document.getElementById("ordId").value = generateOrderId();
+        const tgl = document.getElementById("ordTanggal");
+        if (!tgl.value) tgl.value = new Date().toISOString().slice(0, 10);
+      }
+
+      function buildMagicLink(order) {
+        return `${getBaseURL()}?verifikasi=${encodeURIComponent(encodeTicket(order))}`;
+      }
+
+      function renderAdminOrders() {
+        const list = loadList(STORAGE_KEYS.orders);
+        const tbody = document.getElementById("adminOrderTableBody");
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Belum ada laporan serah terima.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map(o => `
+          <tr>
+            <td><strong>${o.id}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${o.tanggal}</span></td>
+            <td><strong>${o.pembeli}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${o.alamat}</span></td>
+            <td>${o.kelas}<br><span style="font-size:0.78rem;color:var(--text-muted);">${o.warna} • ${o.kg} kg</span></td>
+            <td><strong>${formatRupiah(o.nilai)}</strong><br><span style="font-size:0.76rem;">${o.metode}</span></td>
+            <td><span class="status-pill ${o.status === 'Ter-ACC (Lunas)' ? 'status-acc' : 'status-pending'}">${o.status}</span></td>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm js-copy-magic" data-id="${o.id}">📋 Salin Link</button>
+                <button type="button" class="btn btn-navy btn-sm js-demo-fin" data-id="${o.id}">Buka di Finance</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".js-copy-magic").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ord = loadList(STORAGE_KEYS.orders).find(x => x.id === btn.getAttribute("data-id"));
+            if (ord) copyText(buildMagicLink(ord));
+          });
+        });
+        tbody.querySelectorAll(".js-demo-fin").forEach(btn => {
+          btn.addEventListener("click", () => {
+            switchPortalTab("tab3");
+          });
+        });
+      }
+
+      document.getElementById("orderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const order = {
+          id: document.getElementById("ordId").value,
+          tanggal: document.getElementById("ordTanggal").value,
+          sumber: document.getElementById("ordSumber").value.trim() || "Langsung",
+          pembeli: document.getElementById("ordPembeli").value.trim(),
+          alamat: document.getElementById("ordAlamat").value.trim(),
+          kelas: document.getElementById("ordKelas").value,
+          warna: document.getElementById("ordWarna").value.trim(),
+          kg: Number(document.getElementById("ordKg").value),
+          nilai: Number(document.getElementById("ordNilai").value),
+          metode: document.getElementById("ordMetode").value,
+          statusBarang: "Sudah Diserahkan ke Pembeli",
+          bukti: document.getElementById("ordBukti").value.trim(),
+          pengirim: activeCfg.namaTim.admin,
+          status: "Menunggu ACC Finance",
+          accBy: "",
+          accAt: ""
+        };
+
+        const list = loadList(STORAGE_KEYS.orders);
+        list.unshift(order);
+        saveList(STORAGE_KEYS.orders, list);
+
+        const magicLink = buildMagicLink(order);
+        const waMsg = `Halo Tim Finance (${activeCfg.namaTim.finance}), mohon verifikasi serah terima & ACC nilai bayar pesanan Willocoat:\n- ID: ${order.id}\n- Pembeli: ${order.pembeli} (${order.alamat})\n- Pesanan: ${order.kelas}, Warna ${order.warna}, ${order.kg} kg\n- Nilai Bayar: ${formatRupiah(order.nilai)} (${order.metode})\n- Status: ${order.statusBarang}\n- Bukti: ${order.bukti}\n\nKlik tautan ini untuk langsung Verifikasi & ACC:\n${magicLink}`;
+
+        this.reset();
+        prepareOrderForm();
+        renderAdminOrders();
+        showToast("Tiket serah terima disimpan & membuka WA Finance!", "success");
+        window.open(buildWALink(activeCfg.nomorWA_Finance, waMsg), "_blank", "noopener");
+      });
+
+      // --- TAB 3: FINANCE, VERIFIKASI, ACC & NOTA ---
+      function accOrderById(id) {
+        const list = loadList(STORAGE_KEYS.orders);
+        const idx = list.findIndex(x => x.id === id);
+        if (idx === -1) return;
+        list[idx].status = "Ter-ACC (Lunas)";
+        list[idx].accBy = activeCfg.namaTim.finance;
+        list[idx].accAt = new Date().toLocaleString("id-ID");
+        saveList(STORAGE_KEYS.orders, list);
+        renderFinanceDashboard();
+        showToast(`Transaksi ${id} berhasil di-ACC & Nota diterbitkan!`, "success");
+        openNotaModal(list[idx]);
+      }
+
+      function renderFinanceDashboard() {
+        const list = loadList(STORAGE_KEYS.orders);
+        const accList = list.filter(x => x.status === "Ter-ACC (Lunas)");
+        const totalKg = accList.reduce((s, x) => s + Number(x.kg || 0), 0);
+        const totalOmzet = accList.reduce((s, x) => s + Number(x.nilai || 0), 0);
+        const totalLaba = Math.round(totalOmzet * 0.2);
+        const bepTarget = 500000;
+        const bepPct = Math.min(100, Math.round((totalOmzet / bepTarget) * 100));
+
+        document.getElementById("finCount").textContent = accList.length;
+        document.getElementById("finKg").textContent = `${totalKg} kg`;
+        document.getElementById("finOmzet").textContent = formatRupiah(totalOmzet);
+        document.getElementById("finLaba").textContent = formatRupiah(totalLaba);
+        document.getElementById("bepPercentLabel").textContent = `${bepPct}% (${formatRupiah(totalOmzet)} / Rp500.000)`;
+        document.getElementById("bepProgressFill").style.width = `${bepPct}%`;
+
+        const tbody = document.getElementById("financeTableBody");
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Belum ada transaksi masuk untuk diverifikasi.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map(o => `
+          <tr>
+            <td><strong>${o.id}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${o.tanggal}</span></td>
+            <td><strong>${o.pembeli}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${o.alamat}</span></td>
+            <td>${o.kelas} (${o.warna}, ${o.kg} kg)<br><span style="font-size:0.76rem;color:var(--steel);">Sumber: ${o.sumber}</span></td>
+            <td><strong>${formatRupiah(o.nilai)}</strong><br><span style="font-size:0.76rem;">${o.metode}</span></td>
+            <td><span class="status-pill ${o.status === 'Ter-ACC (Lunas)' ? 'status-acc' : 'status-pending'}">${o.status}</span></td>
+            <td>
+              ${o.status === "Ter-ACC (Lunas)"
+                ? `<button type="button" class="btn btn-navy btn-sm js-open-nota" data-id="${o.id}">🧾 Lihat / Cetak Nota ACC</button>`
+                : `<button type="button" class="btn btn-teal btn-sm js-acc-order" data-id="${o.id}">✓ Verifikasi &amp; ACC</button>`
+              }
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".js-acc-order").forEach(btn => {
+          btn.addEventListener("click", () => accOrderById(btn.getAttribute("data-id")));
+        });
+        tbody.querySelectorAll(".js-open-nota").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ord = loadList(STORAGE_KEYS.orders).find(x => x.id === btn.getAttribute("data-id"));
+            if (ord) openNotaModal(ord);
+          });
+        });
+      }
+
+      // Modal Nota Digital
+      const notaModal = document.getElementById("notaModal");
+      function openNotaModal(order) {
+        document.getElementById("notaBody").innerHTML = `
+          <div class="nota-row"><span>No. Transaksi</span><strong>${order.id}</strong></div>
+          <div class="nota-row"><span>Tanggal Serah Terima</span><strong>${order.tanggal}</strong></div>
+          <div class="nota-row"><span>Nama Pembeli</span><strong>${order.pembeli}</strong></div>
+          <div class="nota-row"><span>Alamat / Area</span><span>${order.alamat}</span></div>
+          <div class="nota-row"><span>Produk &amp; Kelas</span><strong>${order.kelas}</strong></div>
+          <div class="nota-row"><span>Warna &amp; Volume</span><span>${order.warna} (${order.kg} kg)</span></div>
+          <div class="nota-row"><span>Metode Pembayaran</span><span>${order.metode}</span></div>
+          <div class="nota-row"><span>Bukti Serah Terima</span><span>${order.bukti}</span></div>
+          <div class="nota-total"><span>TOTAL NILAI BAYAR (TER-ACC)</span><span>${formatRupiah(order.nilai)}</span></div>
+          <div class="nota-sign">
+            <div>
+              <div style="color:var(--text-muted);">Pengirim / Produksi</div>
+              <div style="font-weight:700;margin-top:18px;color:var(--navy);">${order.pengirim || activeCfg.namaTim.admin}</div>
+            </div>
+            <div>
+              <div style="color:var(--text-muted);">Verifikator Finance (ACC)</div>
+              <div style="font-weight:700;margin-top:18px;color:var(--teal);">${order.accBy || activeCfg.namaTim.finance}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${order.accAt || ""}</div>
+            </div>
+          </div>
+        `;
+        const notaWA = `*NOTA PEMBAYARAN DIGITAL WILLOCOAT (TER-ACC)*\nNo: ${order.id}\nTanggal: ${order.tanggal}\nPembeli: ${order.pembeli}\nPesanan: ${order.kelas} — ${order.warna} (${order.kg} kg)\nTotal Bayar: ${formatRupiah(order.nilai)} (${order.metode})\nStatus: LUNAS & TERVERIFIKASI ACC oleh ${order.accBy || activeCfg.namaTim.finance}\nTerima kasih telah mempercayai UKM Willocoat Beringin!`;
+        document.getElementById("btnShareNotaWA").setAttribute("href", `https://wa.me/?text=${encodeURIComponent(notaWA)}`);
+        notaModal.classList.add("open");
+        notaModal.setAttribute("aria-hidden", "false");
+      }
+
+      document.getElementById("btnPrintNota").addEventListener("click", () => window.print());
+      document.getElementById("btnCloseNota").addEventListener("click", () => {
+        notaModal.classList.remove("open");
+        notaModal.setAttribute("aria-hidden", "true");
+      });
+
+      document.getElementById("btnExportFinanceCSV").addEventListener("click", () => {
+        const list = loadList(STORAGE_KEYS.orders);
+        if (!list.length) return showToast("Belum ada data transaksi untuk diunduh.", "error");
+        downloadCSV(
+          "Laporan_Keuangan_PaintReach_Willocoat.csv",
+          ["ID", "Tanggal", "Pembeli", "Alamat", "Sumber", "Kelas", "Warna", "Kg", "Nilai Bayar (Rp)", "Est Laba 20% (Rp)", "Metode", "Status", "Verifikator ACC", "Waktu ACC"],
+          list.map(o => [o.id, o.tanggal, o.pembeli, o.alamat, o.sumber, o.kelas, o.warna, o.kg, o.nilai, Math.round(o.nilai * 0.2), o.metode, o.status, o.accBy, o.accAt])
+        );
+      });
+
+      // Deteksi Magic Link ?verifikasi=... saat halaman dibuka
+      const verifParam = params.get("verifikasi");
+      if (verifParam) {
+        try {
+          incomingTicketData = decodeTicket(verifParam);
+          const box = document.getElementById("incomingTicketBox");
+          document.getElementById("incomingTicketDetail").innerHTML = `
+            <strong>ID:</strong> ${incomingTicketData.id} • <strong>Pembeli:</strong> ${incomingTicketData.pembeli} (${incomingTicketData.alamat})<br>
+            <strong>Pesanan:</strong> ${incomingTicketData.kelas}, Warna ${incomingTicketData.warna}, ${incomingTicketData.kg} kg<br>
+            <strong>Nilai Bayar:</strong> <strong>${formatRupiah(incomingTicketData.nilai)}</strong> (${incomingTicketData.metode})<br>
+            <strong>Bukti:</strong> ${incomingTicketData.bukti}
+          `;
+          box.classList.add("show");
+          openPortal("tab3");
+        } catch (e) {
+          showToast("Tautan tiket verifikasi tidak valid.", "error");
+        }
+      }
+
+      document.getElementById("btnAccIncoming").addEventListener("click", () => {
+        if (!incomingTicketData) return;
+        const list = loadList(STORAGE_KEYS.orders);
+        if (!list.some(x => x.id === incomingTicketData.id)) {
+          list.unshift(incomingTicketData);
+          saveList(STORAGE_KEYS.orders, list);
+        }
+        accOrderById(incomingTicketData.id);
+        document.getElementById("incomingTicketBox").classList.remove("show");
+        incomingTicketData = null;
+      });
+      document.getElementById("btnDismissIncoming").addEventListener("click", () => {
+        document.getElementById("incomingTicketBox").classList.remove("show");
+      });
+
+      // --- TAB 4: PENGATURAN CEPAT TIM ---
+      function loadSettingsForm() {
+        activeCfg = getActiveConfig();
+        document.getElementById("setWaAdmin").value = activeCfg.nomorWA_Admin;
+        document.getElementById("setWaFinance").value = activeCfg.nomorWA_Finance;
+        document.getElementById("setNameMkt").value = activeCfg.namaTim.marketing;
+        document.getElementById("setNameAdm").value = activeCfg.namaTim.admin;
+        document.getElementById("setNameFin").value = activeCfg.namaTim.finance;
+        document.getElementById("setLinkFB").value = activeCfg.linkFacebook;
+        document.getElementById("setLinkTT").value = activeCfg.linkTikTok;
+        document.getElementById("setPin").value = activeCfg.pinPortalTim;
+      }
+
+      document.getElementById("settingsForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const newCfg = {
+          nomorWA_Admin: document.getElementById("setWaAdmin").value.trim(),
+          nomorWA_Finance: document.getElementById("setWaFinance").value.trim(),
+          linkFacebook: document.getElementById("setLinkFB").value.trim(),
+          linkTikTok: document.getElementById("setLinkTT").value.trim(),
+          pinPortalTim: document.getElementById("setPin").value.trim() || "2026",
+          namaTim: {
+            marketing: document.getElementById("setNameMkt").value.trim(),
+            admin: document.getElementById("setNameAdm").value.trim(),
+            finance: document.getElementById("setNameFin").value.trim()
+          }
+        };
+        localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(newCfg));
+        refreshDynamicLinks();
+        hitungEstimasi();
+        showToast("Pengaturan tim berhasil disimpan di perangkat ini!", "success");
+      });
+
+      document.getElementById("btnResetConfig").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEYS.config);
+        refreshDynamicLinks();
+        loadSettingsForm();
+        hitungEstimasi();
+        showToast("Pengaturan dikembalikan ke default KONFIG.", "success");
+      });
+
+      document.getElementById("btnLoadSample").addEventListener("click", () => {
+        const orders = loadList(STORAGE_KEYS.orders);
+        if (!orders.some(x => x.id === "WC-DEMO-001")) {
+          orders.unshift({
+            id: "WC-DEMO-001",
+            tanggal: new Date().toISOString().slice(0, 10),
+            sumber: "tim1-grup-fb",
+            pembeli: "Bapak Rahmat (Contoh Demo)",
+            alamat: "Kemiling, Bandar Lampung",
+            kelas: "Kelas Standar",
+            warna: "Krem Hangat",
+            kg: 10,
+            nilai: 450000,
+            metode: "Tunai (Bayar di Tempat / COD)",
+            statusBarang: "Sudah Diserahkan ke Pembeli",
+            bukti: "Foto serah terima di lokasi rumah pembeli",
+            pengirim: activeCfg.namaTim.admin,
+            status: "Menunggu ACC Finance",
+            accBy: "",
+            accAt: ""
+          });
+          saveList(STORAGE_KEYS.orders, orders);
+        }
+        const surveys = loadList(STORAGE_KEYS.surveys);
+        if (!surveys.some(x => x.nama.includes("Contoh Demo"))) {
+          surveys.unshift({
+            tanggal: new Date().toISOString().slice(0, 10),
+            nama: "Ibu Rina (Contoh Demo)",
+            profil: "Pemilik Rumah",
+            kelas: "Kelas Standar",
+            rating: 5,
+            minat: "Ya, Tertarik",
+            catatan: "Pilihan warnanya banyak dan kalkulatornya gampang dipakai."
+          });
+          saveList(STORAGE_KEYS.surveys, surveys);
+        }
+        showToast("1 data contoh survei & transaksi siap untuk demo dosen!", "success");
+        switchPortalTab("tab3");
       });
     });
   </script>
