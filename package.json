@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sync-kb": "node scripts/sync-kb.mjs",
     "dev": "netlify dev"
   }
 }

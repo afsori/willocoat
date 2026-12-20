@@ -1,118 +1,173 @@
 // ============================================================================
-// MESIN JAWAB OTOMATIS (GRATIS, TANPA AI BERBAYAR)
-// Mencocokkan pertanyaan dengan knowledge base: hitungan m²/kg, nama warna,
-// lalu kata kunci FAQ. Dipakai oleh live chat website dan bot Telegram.
+// MESIN JAWAB BOT TELEGRAM (GRATIS, TANPA AI BERBAYAR)
+// Data diambil dari kb-data.mjs, yang dibuat otomatis dari index.html
+// (CHATBOT_DB 30 Q&A, 45 warna, 3 kelas harga, rumus 1 kg = 8 m²).
+// Urutan: sapaan → hitung m²/kg → nama warna → pencarian Q&A (sama dengan
+// chatbot website) → jawaban cadangan.
 // ============================================================================
-import { FAQ, KELAS, WARNA, WA_LINK, M2_PER_KG, MAX_KG } from "./knowledge.mjs";
+import KB from "./kb-data.mjs";
+
+export const WA_LINK = `https://wa.me/${KB.kontak.waAdmin}`;
+const MAX_KG = 1000; // kapasitas produksi 1 ton/bulan
 
 const rupiah = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
-const FOOTER = `\n\nUntuk pesan atau konfirmasi harga final, hubungi Admin WhatsApp: ${WA_LINK}`;
-
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// Cocokkan kata kunci sebagai kata utuh (agar "jam" tidak cocok dengan "jamur").
-const hasWord = (text, key) => new RegExp(`(^|[^a-z0-9])${escapeRe(key)}($|[^a-z0-9])`).test(text);
+const hasWord = (text, word) => new RegExp(`(^|[^a-z0-9])${escapeRe(word)}($|[^a-z0-9])`).test(text);
+const parseNumber = (s) => Number(s.replace(/\./g, "").replace(",", "."));
 
-function parseNumber(s) {
-  return Number(s.replace(/\./g, "").replace(",", "."));
-}
+const FOOTER_WA = `\n\n💬 Lanjut chat Admin WA: ${WA_LINK}`;
 
-function estimasiBiaya(kg) {
-  return KELAS.map((k) => `• ${k.nama}: ${rupiah(kg * k.min)} – ${rupiah(kg * k.max)}`).join("\n");
-}
+export const SAPAAN =
+  "Halo Kak! 👋 Saya Asisten Willocoat 24 Jam — produsen cat tembok & pelapis water-based di Kemiling, Bandar Lampung.\n\n" +
+  "Saya bisa jawab seputar 3 kelas harga, min. order 20 kg / batching, ongkir & GoShop, tarif jasa upgrade, bahan siap mix Rp100rb/kg, maklon 200 kg, DP/QRIS, 45 warna, hingga teknis pengecatan.\n\n" +
+  "Contoh pertanyaan:\n• harga cat\n• dinding 160 m2\n• ongkir\n• warna biru\n\n" +
+  "Ketik /topik untuk melihat 30 topik lengkap." +
+  FOOTER_WA;
 
-function jawabLuas(q) {
-  const m = q.match(/(\d+(?:[.,]\d+)?)\s*(m2|m²|meter persegi|meter|mtr)(?![a-z])/);
-  if (!m) return null;
-  const luas = parseNumber(m[1]);
-  if (!(luas > 0)) return null;
-  const kg = Math.max(1, Math.ceil(luas / M2_PER_KG));
-  if (kg > MAX_KG) {
-    return `Untuk ±${luas} m² dibutuhkan sekitar ${kg} kg, melebihi batas 1 ton per pesanan. Kebutuhan sebesar ini sebaiknya lewat skema proyek/maklon; silakan diskusikan dengan Admin.`;
+// ----------------------------------------------------------------------------
+// Kalkulator (sama dengan kalkulator website)
+// ----------------------------------------------------------------------------
+function infoOperasional(kg) {
+  const baris = [];
+  if (kg >= 20) {
+    baris.push("✅ Non-Batching (≥20 kg): langsung diracik 1–2 jam di Kemiling.");
+    baris.push(kg <= 500 ? "🚚 Gratis ongkir Bandar Lampung (rute khusus langsung)." : "🚚 Order >500 kg dikirim 2× kirim di Bandar Lampung.");
+  } else if (kg >= 5) {
+    baris.push("⏳ Batching / Pre-Order (5–19 kg): menunggu akumulasi pesanan lain hingga genap 20 kg.");
+    baris.push("🚚 Gratis ongkir searah rute Bandar Lampung (atau ambil sendiri lebih cepat).");
+  } else {
+    baris.push("⏳ Batching / Pre-Order (<5 kg): menunggu akumulasi pesanan lain hingga genap 20 kg.");
+    baris.push("📍 <5 kg: sangat disarankan ambil sendiri di Kemiling atau via GoShop.");
   }
-  return (
-    `Untuk dinding ±${luas} m² (2 lapis) dibutuhkan sekitar ${kg} kg cat (asumsi 1 kg untuk ±${M2_PER_KG} m²).\n\n` +
-    `Estimasi biaya ${kg} kg:\n${estimasiBiaya(kg)}`
+  baris.push(
+    kg >= 100
+      ? "💳 Wajib DP (≥100 kg). Bayar via Transfer Bank / QRIS / Tunai."
+      : "💳 Lokal Bandar Lampung bisa COD (Tunai), Transfer, atau QRIS."
   );
+  return baris.join("\n");
 }
 
-function jawabKg(q) {
-  const m = q.match(/(\d+(?:[.,]\d+)?)\s*(kg|kilo|kilogram)(?![a-z])/);
-  if (!m) return null;
-  const kg = parseNumber(m[1]);
-  if (!(kg > 0)) return null;
+function hasilHitung(kg, pembuka) {
   if (kg > MAX_KG) {
-    return `Pesanan ${kg} kg melebihi batas 1 ton per pesanan. Untuk volume besar, silakan bahas skema proyek/maklon dengan Admin.`;
+    return `${pembuka}\n\nKebutuhan ${kg} kg melebihi kapasitas produksi 1 ton/bulan. Silakan diskusikan jadwal produksinya dengan Admin.`;
   }
-  return (
-    `Estimasi biaya ${kg} kg cat (cukup untuk ±${Math.round(kg * M2_PER_KG)} m² dinding, 2 lapis):\n${estimasiBiaya(kg)}`
-  );
+  const harga = KB.kelas.map((k) => `• ${k.nama}: ${rupiah(kg * k.min)} – ${rupiah(kg * k.max)}`).join("\n");
+  return `${pembuka}\n\nEstimasi biaya ${kg} kg:\n${harga}\n\n${infoOperasional(kg)}\n\nHarga final dikonfirmasi via WhatsApp sesuai warna & formula.`;
 }
 
-function jawabWarna(q) {
-  // Nama warna spesifik, mis. "abu semen"
-  for (const [kat, list] of Object.entries(WARNA)) {
-    const nama = list.find((w) => q.includes(w.toLowerCase()));
-    if (nama) {
-      return `Warna ${nama} tersedia (kategori ${kat}). Pratinjaunya bisa dicoba di bagian "Warna & Simulasi" website, lalu kirim pilihan Anda ke Admin.`;
+function jawabHitung(q) {
+  const luas = q.match(/(\d+(?:[.,]\d+)?)\s*(m2|m²|meter persegi|meter|mtr)(?![a-z])/);
+  if (luas) {
+    const m2 = parseNumber(luas[1]);
+    if (m2 > 0) {
+      const kg = Math.ceil(m2 / KB.m2PerKg);
+      return hasilHitung(kg, `Untuk dinding ±${m2} m² dibutuhkan sekitar ${kg} kg cat (rumus 1 kg ≈ ${KB.m2PerKg} m², bisa untuk 2–3 lapis).`);
     }
   }
-  // Nama kategori/rumpun warna, mis. "warna hijau apa saja"
-  const rumpun = { putih: "Putih & Netral", krem: "Krem & Earth Tone", cokelat: "Krem & Earth Tone", coklat: "Krem & Earth Tone", abu: "Abu Minimalis", hijau: "Hijau Alam", biru: "Biru Sejuk", kuning: "Aksen Hangat", merah: "Aksen Hangat", oranye: "Aksen Hangat", orange: "Aksen Hangat" };
-  for (const [kata, kat] of Object.entries(rumpun)) {
-    if (hasWord(q, kata)) {
-      return `Pilihan ${kat}: ${WARNA[kat].join(", ")}. Bisa juga warna custom bebas.`;
+  // Angka kg dihitung hanya bila menanyakan harga/biaya, dan bukan pertanyaan aturan
+  // (mis. "ongkir di bawah 5 kg" tetap dijawab dari topik ongkir, sama seperti website).
+  const berat = q.match(/(\d+(?:[.,]\d+)?)\s*(kg|kilo|kilogram)(?![a-z])/);
+  const niatHitung = /(harga|biaya|estimasi|total|berapa|hitung|habis)/.test(q);
+  const topikLain = /(ongkir|kirim|pengiriman|antar|dp|bayar|minimal|minimum|batching|maklon|mix|upgrade|luar kota)/.test(q);
+  if (berat && niatHitung && !topikLain) {
+    const kg = Math.ceil(parseNumber(berat[1]));
+    if (kg > 0) {
+      return hasilHitung(kg, `${kg} kg cat cukup untuk ±${kg * KB.m2PerKg} m² dinding (2–3 lapis).`);
     }
   }
   return null;
 }
 
-function daftarWarna() {
-  const baris = Object.entries(WARNA).map(([kat, list]) => `• ${kat}: ${list.join(", ")}`);
-  return `Tersedia 28 warna + warna custom bebas:\n${baris.join("\n")}\n\nCoba pratinjaunya di bagian "Warna & Simulasi" website.`;
+// ----------------------------------------------------------------------------
+// Warna (45 warna dari index.html)
+// ----------------------------------------------------------------------------
+const namaPolos = (nama) => nama.toLowerCase().replace(/\s*\(.*?\)\s*/g, "").trim();
+const RUMPUN = [...new Set(KB.warna.map((w) => namaPolos(w.nama).split(" ")[0]))];
+
+function jawabWarna(q) {
+  const persis = KB.warna.find((w) => q.includes(namaPolos(w.nama)));
+  if (persis) {
+    return `Warna ${persis.nama} • ${persis.hex} tersedia di katalog, kategori ${persis.kat}. Coba pratinjaunya di Kalkulator & Simulasi website: https://willocoat.netlify.app/#kalkulator`;
+  }
+  const kata = q.split(/\s+/);
+  const rumpun = RUMPUN.find((r) => hasWord(q, r));
+  if (rumpun && (hasWord(q, "warna") || kata.length <= 3)) {
+    const daftar = KB.warna.filter((w) => namaPolos(w.nama).split(" ")[0] === rumpun).map((w) => w.nama);
+    return `Pilihan warna ${rumpun}: ${daftar.join(", ")}.\n\nBisa juga warna custom (kode HEX) atau kirim foto contoh warna via WA untuk diracikkan.`;
+  }
+  return null;
 }
 
-export const SAPAAN =
-  "Halo Kak! 👋 Saya Willo, asisten otomatis Willocoat. Saya bisa bantu info:\n" +
-  "• Harga per kelas\n• Hitung kebutuhan cat (tulis mis. \"dinding 30 m2\")\n• 28 pilihan warna\n" +
-  "• Jasa upgrade cat lama & maklon\n• Cara pesan, bayar, dan pengiriman\n\nMau tanya apa?";
+// ----------------------------------------------------------------------------
+// Pencarian Q&A — sama dengan searchChatbot() di chatbot website
+// ----------------------------------------------------------------------------
+function cariQna(query) {
+  const clean = query.toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+  const tokens = clean.split(/\s+/).filter((t) => t.length >= 2);
+  let best = null;
+  let bestScore = 0;
 
-/** Jawab satu pertanyaan dari knowledge base. */
+  for (const item of KB.qna) {
+    let score = 0;
+    const qLower = item.pertanyaan.toLowerCase();
+    const aLower = item.jawaban.toLowerCase();
+    for (const kw of item.keywords) {
+      if (clean.includes(kw)) score += kw.includes(" ") ? 5 : 3;
+    }
+    for (const tk of tokens) {
+      if (qLower.includes(tk)) score += 2;
+      if (aLower.includes(tk)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = item;
+    }
+  }
+  return bestScore >= 3 ? best : null;
+}
+
+const formatQna = (item) => `📌 ${item.id} • ${item.kategori}\n${item.pertanyaan}\n\n${item.jawaban}${FOOTER_WA}`;
+
+export function daftarTopik() {
+  const kategori = [...new Set(KB.qna.map((x) => x.kategori))];
+  const isi = kategori
+    .map((kat) => `${kat}:\n` + KB.qna.filter((x) => x.kategori === kat).map((x) => `${x.id} — ${x.pertanyaan}`).join("\n"))
+    .join("\n\n");
+  return `📚 ${KB.qna.length} Topik Willocoat\n\n${isi}\n\nKetik kode topiknya (misal: WC-12) atau tulis pertanyaan Anda.`;
+}
+
+/** Jawab satu pesan dari pembeli. */
 export function jawab(text) {
-  const q = String(text || "").toLowerCase().replace(/\s+/g, " ").trim();
+  const q = String(text || "").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 1000);
   if (!q) return SAPAAN;
+
+  if (/^\/(topik|topic|menu)\b/.test(q)) return daftarTopik();
+
+  const kode = q.match(/^wc[\s-]?(\d{1,2})$/);
+  if (kode) {
+    const item = KB.qna.find((x) => x.id === `WC-${kode[1].padStart(2, "0")}`);
+    if (item) return formatQna(item);
+  }
 
   if (/^(\/start|\/help|halo+|hal+o|hai+|hi+|hello|hey|p|pagi|siang|sore|malam|selamat (pagi|siang|sore|malam)|assalamu.?alaikum|permisi|min|admin)[\s!.,?]*$/.test(q)) {
     return SAPAAN;
   }
-  if (/(terima ?kasih|makasih|thanks|thank you|tq|thx)/.test(q)) {
-    return "Sama-sama, Kak! 😊 Kalau ada pertanyaan lain, tanya saja ya." + FOOTER;
+  if (/(terima ?kasih|makasih|thanks|thank you|\btq\b|thx)/.test(q)) {
+    return "Sama-sama, Kak! 😊 Kalau ada pertanyaan lain, tanya saja ya." + FOOTER_WA;
   }
 
-  const hitung = jawabLuas(q) || jawabKg(q);
-  if (hitung) return hitung + FOOTER;
+  const hitung = jawabHitung(q);
+  if (hitung) return hitung + FOOTER_WA;
 
   const warna = jawabWarna(q);
-  if (warna) return warna + FOOTER;
+  if (warna) return warna + FOOTER_WA;
 
-  const cocok = FAQ.map((item) => ({ item, skor: item.keys.filter((k) => hasWord(q, k)).length }))
-    .filter((x) => x.skor > 0)
-    .sort((a, b) => b.skor - a.skor)
-    .slice(0, 2)
-    .map(({ item }) => (item.topik === "warna" ? daftarWarna() : item.answer));
-
-  if (cocok.length) return cocok.join("\n\n") + FOOTER;
+  const item = cariQna(q);
+  if (item) return formatQna(item);
 
   return (
-    "Maaf Kak, saya belum menemukan jawaban untuk pertanyaan itu. 🙏\n" +
-    "Coba tanyakan soal harga, hitung kebutuhan cat, warna, jasa upgrade, maklon, pembayaran, atau pengiriman." +
-    `\n\nAtau langsung hubungi Admin WhatsApp: ${WA_LINK}`
+    `Maaf, saya belum menemukan jawaban pasti untuk "${String(text).trim().slice(0, 100)}". 🙏\n\n` +
+    "Ketik /topik untuk melihat 30 topik yang bisa saya jawab, atau langsung tanyakan ke Admin WA kami." +
+    FOOTER_WA
   );
-}
-
-/** Ambil pesan user terakhir dari riwayat chat lalu jawab. */
-export function answer(history) {
-  const list = Array.isArray(history) ? history : [];
-  const last = [...list].reverse().find((m) => m && m.role === "user");
-  const text = last ? String(last.content ?? "").slice(0, 1000) : "";
-  return { reply: jawab(text), source: "kb" };
 }

@@ -1,5 +1,7 @@
 [build]
   publish = "."
+  # Salin knowledge base chatbot (CHATBOT_DB, warna, harga) dari index.html untuk bot Telegram
+  command = "node scripts/sync-kb.mjs"
 
 [functions]
   directory = "netlify/functions"

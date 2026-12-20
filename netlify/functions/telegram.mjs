@@ -1,17 +1,10 @@
 // Webhook bot Telegram: POST /api/telegram
-// Telegram mengirim setiap pesan masuk ke sini, lalu bot membalas dari knowledge base.
+// Telegram mengirim setiap pesan masuk ke sini, lalu bot membalas dari knowledge base
+// yang sama dengan chatbot website (diambil dari index.html saat build).
 // Env yang dibutuhkan: TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET.
-import { answer } from "../lib/bot.mjs";
-import { KONTAK } from "../lib/knowledge.mjs";
+import { jawab } from "../lib/bot.mjs";
 
-const WELCOME =
-  "Halo Kak! 👋 Saya Willo, asisten otomatis Willocoat — produsen cat tembok racikan di Kemiling, Bandar Lampung.\n\n" +
-  "Silakan tanya apa saja, misalnya:\n" +
-  "• Harga cat per kelas\n" +
-  "• Butuh berapa kg untuk dinding 40 m²?\n" +
-  "• Pilihan warna yang tersedia\n" +
-  "• Jasa upgrade cat lama / maklon\n\n" +
-  `Untuk pesan & konfirmasi harga final: https://wa.me/${KONTAK.waAdmin}`;
+const TG_MAX = 4000; // batas Telegram 4096 karakter per pesan
 
 async function tg(method, payload) {
   const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, {
@@ -20,6 +13,21 @@ async function tg(method, payload) {
     body: JSON.stringify(payload),
   });
   if (!res.ok) console.error(`[telegram] ${method} gagal: ${res.status} ${await res.text()}`);
+}
+
+/** Pecah teks panjang (mis. daftar 30 topik) per baris agar muat di batas Telegram. */
+function pecahPesan(text) {
+  const bagian = [];
+  let cur = "";
+  for (const line of text.split("\n")) {
+    if (cur && cur.length + line.length + 1 > TG_MAX) {
+      bagian.push(cur);
+      cur = "";
+    }
+    cur += (cur ? "\n" : "") + line;
+  }
+  if (cur) bagian.push(cur);
+  return bagian;
 }
 
 export default async (req) => {
@@ -52,19 +60,15 @@ export default async (req) => {
     return new Response("ok");
   }
 
-  if (text.startsWith("/start") || text.startsWith("/help")) {
-    await tg("sendMessage", { chat_id: chatId, text: WELCOME, disable_web_page_preview: true });
-    return new Response("ok");
+  const bagian = pecahPesan(jawab(text));
+  for (const [i, isi] of bagian.entries()) {
+    await tg("sendMessage", {
+      chat_id: chatId,
+      text: isi,
+      disable_web_page_preview: true,
+      ...(i === 0 ? { reply_to_message_id: msg.message_id } : {}),
+    });
   }
-
-  await tg("sendChatAction", { chat_id: chatId, action: "typing" });
-  const { reply } = answer([{ role: "user", content: text }]);
-  await tg("sendMessage", {
-    chat_id: chatId,
-    text: reply,
-    reply_to_message_id: msg.message_id,
-    disable_web_page_preview: true,
-  });
 
   return new Response("ok");
 };
